@@ -9,6 +9,12 @@
   <meta property="og:title" content="ECONDATA Analytics — PUC-Rio">
   <meta property="og:description" content="Núcleo de Ciência de Dados dos Alunos de Economia da PUC-Rio. Formação técnica rigorosa, diretoria 26.2 e projetos reais.">
   <meta property="og:url" content="https://daniei-adler.github.io/econdata_site/">
+  <!-- Só na prévia do fork: fica fora dos buscadores, para não competir com o site oficial -->
+  <script>
+    if (location.hostname === 'holck08.github.io') {
+      document.head.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex, nofollow">');
+    }
+  </script>
   <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png?v=4">
   <link rel="icon" type="image/png" sizes="24x24" href="assets/img/favicon-24.png?v=4">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=4">
