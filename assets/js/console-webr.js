@@ -1,5 +1,3 @@
-import { WebR } from 'https://webr.r-wasm.org/latest/webr.mjs';
-
     let webRInstance = null;
     let isInitialized = false;
     let isExecuting = false;
@@ -12,39 +10,6 @@ import { WebR } from 'https://webr.r-wasm.org/latest/webr.mjs';
     const plotArea = document.getElementById('console-plot-area');
     const plotPlaceholder = document.getElementById('plot-placeholder');
     const codeEditor = document.getElementById('r-code-editor');
-
-    // Alternância de Abas: Página Contínua vs Aba Separada do Console R
-    window.showConsoleTab = function() {
-      document.body.classList.add('tab-console-active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      history.replaceState(null, '', '#console');
-    };
-
-    window.showMainFlow = function() {
-      document.body.classList.remove('tab-console-active');
-    };
-
-    // Controle do Menu Drawer (Idêntico ao site do Gama)
-    window.openDrawer = function() {
-      const drawer = document.getElementById('sideDrawer');
-      const overlay = document.getElementById('drawerOverlay');
-      if (drawer) drawer.classList.add('is-open');
-      if (overlay) overlay.classList.add('is-open');
-      document.body.style.overflow = 'hidden';
-    };
-
-    window.closeDrawer = function() {
-      const drawer = document.getElementById('sideDrawer');
-      const overlay = document.getElementById('drawerOverlay');
-      if (drawer) drawer.classList.remove('is-open');
-      if (overlay) overlay.classList.remove('is-open');
-      document.body.style.overflow = '';
-    };
-
-    // Fechar menu com tecla Escape
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeDrawer();
-    });
 
     // Limpar código do editor (deixa 100% em branco)
     window.clearCode = function() {
@@ -336,6 +301,10 @@ DIRETRIZES DE INTELIGÊNCIA ECONÔMICA & DADOS REAIS:
     };
 
     async function initWebR() {
+      // A partir daqui o texto é controlado por este script, não pela troca de idioma
+      statusText.removeAttribute('data-i18n');
+      terminalOutput.removeAttribute('data-i18n');
+
       try {
         statusDot.className = 'console-status-indicator running';
         statusText.textContent = 'Carregando WebR...';
@@ -343,6 +312,8 @@ DIRETRIZES DE INTELIGÊNCIA ECONÔMICA & DADOS REAIS:
         statusBadge.style.borderColor = 'rgba(56, 189, 248, 0.4)';
         statusBadge.style.background = 'rgba(56, 189, 248, 0.1)';
 
+        // Import dinâmico: se o CDN falhar, o erro aparece aqui em vez de derrubar o script inteiro
+        const { WebR } = await import('https://webr.r-wasm.org/latest/webr.mjs');
         webRInstance = new WebR();
         await webRInstance.init();
 
@@ -401,20 +372,28 @@ plot_series_comparison <- function(series1, series2, name1 = "Série 1", name2 =
     theme(legend.position = "bottom")
   return(p)
 }
-cat("Pacotes ggplot2, dplyr e módulo brfinance carregados com sucesso!\n")
 `;
         await webRInstance.evalRVoid(brfinanceCoreR);
 
+        // installPackages() não lança erro quando um pacote falha, então conferimos o que de fato carregou
+        const missing = [];
+        for (const pkg of ['ggplot2', 'dplyr']) {
+          if (!await webRInstance.evalRBoolean(`"package:${pkg}" %in% search()`)) missing.push(pkg);
+        }
+        const ready = ['ggplot2', 'dplyr'].filter(pkg => !missing.includes(pkg)).concat('brfinance (core)');
+
         isInitialized = true;
-        statusDot.className = 'console-status-indicator ready';
-        statusText.textContent = 'R 4.x + ggplot2 + brfinance';
-        statusBadge.style.color = '#10B981';
-        statusBadge.style.borderColor = 'rgba(16, 185, 129, 0.4)';
-        statusBadge.style.background = 'rgba(16, 185, 129, 0.1)';
+        const [color, rgb] = missing.length ? ['#F59E0B', '245, 158, 11'] : ['#10B981', '16, 185, 129'];
+        statusDot.className = missing.length ? 'console-status-indicator' : 'console-status-indicator ready';
+        statusText.textContent = missing.length ? `R pronto, sem ${missing.join(' e ')}` : 'R 4.x + ggplot2 + brfinance';
+        statusBadge.style.color = color;
+        statusBadge.style.borderColor = `rgba(${rgb}, 0.4)`;
+        statusBadge.style.background = `rgba(${rgb}, 0.1)`;
 
         terminalOutput.textContent = '=======================================================\n' +
           'EconData R WebAssembly Environment (Console v2.0)\n' +
-          'Pacotes prontos: ggplot2, dplyr, brfinance (core)\n' +
+          `Pacotes prontos: ${ready.join(', ')}\n` +
+          (missing.length ? `Atenção: não foi possível instalar ${missing.join(' e ')}. Recarregue a página para tentar de novo.\n` : '') +
           'Dica: Atalho para executar código: Ctrl + Enter\n' +
           '=======================================================\n';
       } catch (err) {
@@ -424,6 +403,15 @@ cat("Pacotes ggplot2, dplyr e módulo brfinance carregados com sucesso!\n")
         statusText.textContent = 'Erro ao inicializar WebR';
         terminalOutput.textContent = 'Erro ao carregar o motor WebR:\n' + err.message;
       }
+    }
+
+    // Aviso exibido quando um arquivo de dados não pôde ser baixado
+    function downloadNotice(url, reason) {
+      let notice = `[EconData]: Não foi possível baixar ${url} (${reason}).`;
+      if (url.includes('api.bcb.gov.br')) {
+        notice += '\nO Banco Central limita cada consulta a 10 anos: confira dataInicial e dataFinal na URL.';
+      }
+      return notice + '\n';
     }
 
     window.runRCode = async function() {
@@ -502,33 +490,9 @@ cat("Pacotes ggplot2, dplyr e módulo brfinance carregados com sucesso!\n")
         return;
       }
 
-      // No R em batch / WebAssembly, objetos ggplot só disparam o canvas gráfico se forem explicitamente impressos com print().
-      // Se o script contém ggplot() mas não chama print(), garantimos a impressão do último objeto avaliado (.Last.value)
-      if (code.includes('ggplot(') && !code.includes('print(')) {
-        code = code + '\nif (exists(".Last.value") && inherits(.Last.value, "ggplot")) { print(.Last.value) }';
-      }
-
-      // Auto-correção para a API do Banco Central (SGS):
-      // 1. Remover dataFinal futura (ex: 31/12/2026), que causa timeout/rejeição no gateway do BCB
-      code = code.replace(/([?&])dataFinal=\d{2}\/\d{2}\/202[6-9]&?/g, (match, prefix) => {
-        return prefix === '?' ? '?' : '';
-      });
-      code = code.replace(/\?&/g, '?').replace(/&$/g, '').replace(/\?$/g, '');
-
-      // 2. O BCB rejeita com HTTP 406 qualquer consulta com intervalo > 10 anos.
-      // Se tiver dataInicial anterior a 2017, ajustamos para 01/01/2020 para resposta rápida e leve.
-      code = code.replace(/(https:\/\/api\.bcb\.gov\.br\/dados\/serie\/bcdata\.sgs\.\d+\/dados\?[^"'\s]*)dataInicial=(\d{2}\/\d{2}\/)(19\d\d|200\d|201[0-7])/g, (match, prefix) => {
-        return `${prefix}dataInicial=01/01/2020`;
-      });
-
-      // 3. Otimização de desempenho para séries diárias pesadas:
-      // Se o script consultar a série diária de Selic Meta (432) com datas desde 2018-2020 (mais de 2.000 pontos diários que pesam no navegador),
-      // convertemos automaticamente para a série Selic mensalizada oficial (4189), que retorna instantaneamente com os mesmos valores econômicos.
-      if (code.includes('bcdata.sgs.432') && (code.includes('2018') || code.includes('2019') || code.includes('2020'))) {
-        code = code.replace(/bcdata\.sgs\.432/g, 'bcdata.sgs.4189');
-      }
-
       isExecuting = true;
+      const notices = [];
+      const runLabel = btnRun.innerHTML;
       btnRun.disabled = true;
       btnRun.innerHTML = `<span class="console-status-indicator running" style="margin-right: 4px;"></span> Executando...`;
       terminalOutput.textContent = 'Executando script R...\n';
@@ -539,48 +503,42 @@ cat("Pacotes ggplot2, dplyr e módulo brfinance carregados com sucesso!\n")
         // Se o servidor remoto falhar no preflight ou tiver instabilidade temporária de cabeçalho CORS no XHR, o navegador bloqueia.
         // Fazendo o download assíncrono via fetch nativo do JS e escrevendo diretamente no FS virtual (/tmp/arquivo.csv),
         // o WebR lê o arquivo localmente com 100% de confiabilidade, sem depender de conexões síncronas bloqueantes!
-        const urlMatches = Array.from(code.matchAll(/["'](https?:\/\/[^"']+)["']/g));
-        if (urlMatches.length > 0) {
-          for (let i = 0; i < urlMatches.length; i++) {
-            const fullUrl = urlMatches[i][1];
-            if (fullUrl.includes('api.bcb.gov.br') || fullUrl.endsWith('.csv') || fullUrl.includes('formato=csv')) {
-              try {
-                terminalOutput.textContent = `[EconData]: Baixando dados oficiais (${i + 1}/${urlMatches.length})...\n`;
-                const fetchRes = await fetch(fullUrl, { cache: 'no-cache' });
-                if (fetchRes.ok) {
-                  const csvText = await fetchRes.text();
-                  const filename = `bcb_data_${Date.now()}_${i}.csv`;
-                  const virtualPath = `/tmp/${filename}`;
-                  await webRInstance.FS.writeFile(virtualPath, csvText);
-                  // Substitui a URL no código R pelo caminho virtual local
-                  code = code.replaceAll(fullUrl, virtualPath);
-                }
-              } catch (fetchErr) {
-                console.warn('Tentativa de pré-carregamento direto falhou, mantendo URL original:', fetchErr);
-              }
+        const urls = new Set(Array.from(code.matchAll(/["'](https?:\/\/[^"']+)["']/g), m => m[1])
+          .filter(url => url.includes('api.bcb.gov.br') || url.endsWith('.csv') || url.includes('formato=csv')));
+        let i = 0;
+        for (const url of urls) {
+          i++;
+          terminalOutput.textContent = `[EconData]: Baixando dados (${i}/${urls.size})...\n`;
+          try {
+            const fetchRes = await fetch(url, { cache: 'no-cache' });
+            if (fetchRes.ok) {
+              // O FS do WebR só aceita bytes: uma string viraria um arquivo de zeros
+              const bytes = new Uint8Array(await fetchRes.arrayBuffer());
+              const virtualPath = `/tmp/dados_${Date.now()}_${i}.csv`;
+              await webRInstance.FS.writeFile(virtualPath, bytes);
+              // Substitui a URL (entre aspas) no código R pelo caminho virtual local
+              code = code.replaceAll(`"${url}"`, `"${virtualPath}"`).replaceAll(`'${url}'`, `'${virtualPath}'`);
+            } else {
+              notices.push(downloadNotice(url, `HTTP ${fetchRes.status}`));
             }
+          } catch (fetchErr) {
+            console.warn('Pré-carregamento falhou, mantendo URL original:', fetchErr);
+            notices.push(downloadNotice(url, 'sem resposta do servidor'));
           }
-          terminalOutput.textContent = 'Executando script R...\n';
         }
+        terminalOutput.textContent = 'Executando script R...\n';
 
         const shelter = await new webRInstance.Shelter();
+        // withAutoprint: mostra o valor de cada expressão, como no console do R (sem exigir print()).
+        // captureConditions: false faz avisos e erros saírem como texto, junto com o que já foi impresso.
         const capture = await shelter.captureR(code, {
+          withAutoprint: true,
+          captureConditions: false,
           captureGraphics: { width: 580, height: 380 }
         });
 
         // Processar saída de texto
-        let outputText = '';
-        if (capture.output && capture.output.length > 0) {
-          outputText = capture.output
-            .map(line => {
-              if (line.type === 'stdout' || line.type === 'stderr') {
-                return line.data;
-              }
-              return '';
-            })
-            .join('\\n');
-        }
-
+        const outputText = [...notices, ...capture.output.map(line => line.data)].join('\n');
         terminalOutput.textContent = outputText.trim() ? outputText : '# Executado com sucesso.';
 
         // Processar gráficos (ImageBitmaps do webr::canvas)
@@ -599,11 +557,11 @@ cat("Pacotes ggplot2, dplyr e módulo brfinance carregados com sucesso!\n")
         await shelter.purge();
       } catch (err) {
         console.error('Erro de execução no R:', err);
-        terminalOutput.textContent += '\\n[Erro de Execução no R]: ' + err.message;
+        terminalOutput.textContent += '\n[Erro de Execução no R]: ' + err.message;
       } finally {
         isExecuting = false;
         btnRun.disabled = false;
-        btnRun.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Executar Código (Run)`;
+        btnRun.innerHTML = runLabel;
       }
     };
 
@@ -615,10 +573,7 @@ cat("Pacotes ggplot2, dplyr e módulo brfinance carregados com sucesso!\n")
       }
     });
 
-    // Inicia o WebR assim que a página estiver pronta e checa URL hash
+    // Inicia o WebR assim que a página estiver pronta
     window.addEventListener('DOMContentLoaded', () => {
       initWebR();
-      if (window.location.hash === '#console') {
-        showConsoleTab();
-      }
     });

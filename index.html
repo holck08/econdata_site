@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=2.4">
+  <link rel="stylesheet" href="assets/css/style.css?v=2.5">
 </head>
 <body>
 
@@ -67,7 +67,7 @@
       <div class="brand" style="gap: 0.65rem;">
         <img src="assets/img/econdata_logo_full.png" alt="Logo EconData" style="height: 30px; width: auto; border-radius: 3px;">
         <div class="brand-text-block">
-          <span style="font-size: 1rem; font-weight: 800; color: #FFFFFF;">ECONDATA</span>
+          <span style="font-size: 1rem; font-weight: 800; color: var(--text-heading);">ECONDATA</span>
           <span style="font-size: 0.6rem; color: var(--text-muted); font-family: var(--font-mono);">PUC-RIO</span>
         </div>
       </div>
@@ -654,7 +654,7 @@
             <li><a href="#capacitacao" data-i18n="drawerCapacitacao">Capacitação & IA</a></li>
             <li><a href="#processo-seletivo" data-i18n="navProcessoSeletivo">Processo Seletivo</a></li>
             <li><a href="#projetos" data-i18n="drawerProjetos">Projetos & brfinance</a></li>
-            <li><a href="#console" data-i18n="navConsole">Console R (WebAssembly)</a></li>
+            <li><a href="#console" onclick="showConsoleTab(); return false;" data-i18n="navConsole">Console R (WebAssembly)</a></li>
             <li><a href="#areas" data-i18n="drawerAreas">Áreas de Atuação</a></li>
             <li><a href="#visitas" data-i18n="drawerVisitas">Mercado & Parceiros</a></li>
           </ul>
@@ -813,7 +813,7 @@
 
   <!-- Scripts do Site e Console R WebAssembly -->
   <script src="assets/js/i18n.js"></script>
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js?v=2.0" defer></script>
   <script src="assets/js/termo-words.js" defer></script>
   <script src="assets/js/termo-game.js" defer></script>
   <script src="assets/js/lig4-game.js" defer></script>
@@ -821,6 +821,6 @@
   <script src="assets/js/damas-game.js?v=2.1" defer></script>
   <script src="assets/js/quiz-game.js?v=2.0" defer></script>
   <script src="assets/js/toupeira-game.js" defer></script>
-  <script type="module" src="assets/js/console-webr.js?v=2.9"></script>
+  <script type="module" src="assets/js/console-webr.js?v=3.0"></script>
 </body>
 </html>

@@ -106,7 +106,44 @@ window.toggleTheme = function() {
   window.setTheme(saved);
 })();
 
+// Alternância de Abas: Página Contínua vs Aba Separada do Console R
+window.showConsoleTab = function() {
+  document.body.classList.add('tab-console-active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  history.replaceState(null, '', '#console');
+};
+
+window.showMainFlow = function() {
+  document.body.classList.remove('tab-console-active');
+};
+
+// Controle do Menu Drawer (Idêntico ao site do Gama)
+window.openDrawer = function() {
+  const drawer = document.getElementById('sideDrawer');
+  const overlay = document.getElementById('drawerOverlay');
+  if (drawer) drawer.classList.add('is-open');
+  if (overlay) overlay.classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+};
+
+window.closeDrawer = function() {
+  const drawer = document.getElementById('sideDrawer');
+  const overlay = document.getElementById('drawerOverlay');
+  if (drawer) drawer.classList.remove('is-open');
+  if (overlay) overlay.classList.remove('is-open');
+  document.body.style.overflow = '';
+};
+
+// Fechar menu com tecla Escape
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeDrawer();
+});
+
 document.addEventListener('DOMContentLoaded', () => {
+  if (window.location.hash === '#console') {
+    showConsoleTab();
+  }
+
   // Inicializa Idioma e Tema após DOM pronto
   let savedLang = 'pt';
   try {
