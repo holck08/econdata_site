@@ -13,9 +13,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=3.3">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.4">
 </head>
 <body>
+
+  <!-- Símbolo do Econdata em vetor, usado no topo, no cabeçalho, no menu lateral e no rodapé -->
+  <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+    <symbol id="econdata-simbolo" viewBox="38 78 1185 1068">
+      <path fill="currentColor" fill-rule="evenodd" d="M753 78L269 161L38 529L143 926L457 1144L980 1028L1222 744L1185 585L1120 347ZM938 998L489 1098L781 812ZM185 910L339 812L409 968L459 1096ZM943 705L956 995L794 803ZM1170 745L973 977L960 701ZM633 631L772 799L484 1081ZM616 630L468 1076L353 806ZM652 630L931 695L785 791ZM346 790L306 576L605 619ZM89 566L310 811L177 897ZM92 545L289 575L332 790L330 800L322 802ZM941 680L660 614L897 481ZM405 402L294 559L103 530ZM311 561L426 399L608 602ZM1088 382L1144 581L1179 732L969 685ZM1072 377L956 676L912 473ZM847 357L893 466L667 593ZM859 348L1059 367L907 458ZM580 268L601 388L628 602L436 387ZM282 213L407 383L92 518ZM300 211L567 259L422 377ZM749 145L840 340L650 587ZM732 141L640 557L594 257ZM762 136L1054 349L853 331ZM729 123L583 246L305 195Z"/>
+    </symbol>
+  </svg>
 
   <header class="header">
     <div class="container nav-container">
@@ -27,9 +34,9 @@
         </button>
 
         <a href="#" class="brand" onclick="showMainFlow()">
-          <img src="assets/img/econdata_logo_full.png" alt="Logo EconData Analytics" class="brand-logo-img">
+          <svg class="brand-symbol" viewBox="0 0 1185 1068" aria-hidden="true"><use href="#econdata-simbolo"/></svg>
           <div class="brand-text-block">
-            <span class="brand-title">ECONDATA</span>
+            <span class="brand-title">ECONDATA<span class="brand-title-sub">Analytics</span></span>
             <span class="brand-subtitle" data-i18n="brandSubtitle">CIÊNCIA DE DADOS • PUC-RIO</span>
           </div>
         </a>
@@ -64,10 +71,10 @@
   <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Menu Lateral">
     <div class="drawer-header">
-      <div class="brand" style="gap: 0.65rem;">
-        <img src="assets/img/econdata_logo_full.png" alt="Logo EconData" style="height: 30px; width: auto; border-radius: 3px;">
+      <div class="brand">
+        <svg class="brand-symbol" viewBox="0 0 1185 1068" aria-hidden="true"><use href="#econdata-simbolo"/></svg>
         <div class="brand-text-block">
-          <span style="font-size: 1rem; font-weight: 800; color: var(--text-heading);">ECONDATA</span>
+          <span class="brand-title">ECONDATA<span class="brand-title-sub">Analytics</span></span>
           <span style="font-size: 0.6rem; color: var(--text-muted); font-family: var(--font-mono);">PUC-RIO</span>
         </div>
       </div>
@@ -125,8 +132,8 @@
     <div class="container hero-grid">
       <div class="hero-main">
         <!-- Símbolo oficial em vetor: a cor vem do tema (branco no escuro, azul no claro) -->
-        <svg class="hero-logo" viewBox="38 78 1185 1068" role="img" aria-label="Logo do Econdata Analytics">
-          <path fill="currentColor" fill-rule="evenodd" d="M753 78L269 161L38 529L143 926L457 1144L980 1028L1222 744L1185 585L1120 347ZM938 998L489 1098L781 812ZM185 910L339 812L409 968L459 1096ZM943 705L956 995L794 803ZM1170 745L973 977L960 701ZM633 631L772 799L484 1081ZM616 630L468 1076L353 806ZM652 630L931 695L785 791ZM346 790L306 576L605 619ZM89 566L310 811L177 897ZM92 545L289 575L332 790L330 800L322 802ZM941 680L660 614L897 481ZM405 402L294 559L103 530ZM311 561L426 399L608 602ZM1088 382L1144 581L1179 732L969 685ZM1072 377L956 676L912 473ZM847 357L893 466L667 593ZM859 348L1059 367L907 458ZM580 268L601 388L628 602L436 387ZM282 213L407 383L92 518ZM300 211L567 259L422 377ZM749 145L840 340L650 587ZM732 141L640 557L594 257ZM762 136L1054 349L853 331ZM729 123L583 246L305 195Z"/>
+        <svg class="hero-logo" viewBox="0 0 1185 1068" role="img" aria-label="Logo do Econdata Analytics">
+          <use href="#econdata-simbolo"/>
         </svg>
         <div class="hero-text">
           <div class="mono-tag" data-i18n="heroDept">DEPARTAMENTO DE ECONOMIA • PUC-RIO</div>
@@ -641,9 +648,9 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
-            <img src="assets/img/econdata_logo_full.png" alt="Logo EconData Analytics" style="width: auto; height: 28px; border-radius: 3px;">
-            <span style="font-weight: 800; font-size: 1rem; letter-spacing: 0.04em;">ECONDATA ANALYTICS</span>
+          <div class="brand" style="margin-bottom: 0.75rem;">
+            <svg class="brand-symbol" viewBox="0 0 1185 1068" aria-hidden="true"><use href="#econdata-simbolo"/></svg>
+            <span class="brand-title">ECONDATA<span class="brand-title-sub">Analytics</span></span>
           </div>
           <p style="font-size: 0.85rem; max-width: 38ch;" data-i18n="footerDept">
             Núcleo de Ciência de Dados dos Alunos de Economia da Pontifícia Universidade Católica do Rio de Janeiro.
