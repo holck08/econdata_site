@@ -1081,6 +1081,13 @@ p {
   color: var(--text-muted);
 }
 
+/* Abaixo disso os links não cabem no cabeçalho; o menu lateral tem todos eles */
+@media (max-width: 1140px) {
+  .nav-menu {
+    display: none;
+  }
+}
+
 @media (max-width: 860px) {
   .hero-grid, .footer-grid, .flow-steps, .ps-timeline {
     grid-template-columns: 1fr;
@@ -1110,9 +1117,6 @@ p {
   }
   .stat-cell:nth-child(4) {
     border-right: none;
-  }
-  .nav-menu {
-    display: none;
   }
 }
 
