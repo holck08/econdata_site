@@ -431,9 +431,16 @@ p {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  grid-template-columns: 2fr 3fr;
+  gap: 2.5rem;
   align-items: center;
+}
+
+/* Logo e texto juntos ocupam cerca de metade da largura da página */
+.hero .hero-grid {
+  width: max(48vw, 660px);
+  max-width: 100%;
+  padding: 0;
 }
 
 .hero-logo {
@@ -444,7 +451,7 @@ p {
 }
 
 .hero-title {
-  font-size: clamp(2.6rem, 5.2vw, 4.2rem);
+  font-size: clamp(2.6rem, 3.6vw, 3.6rem);
   line-height: 1;
   margin-bottom: 1.25rem;
   font-weight: 700;
@@ -460,7 +467,7 @@ p {
 }
 
 .hero-tagline {
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.45;
   color: var(--text-heading);
@@ -468,7 +475,7 @@ p {
 }
 
 .hero-lead {
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   line-height: 1.65;
   color: var(--text-secondary);
   max-width: 58ch;
@@ -1082,8 +1089,12 @@ p {
   .hero {
     padding: 2.5rem 0;
   }
+  .hero .hero-grid {
+    width: 100%;
+    padding: 0 1.5rem;
+  }
   .hero-logo {
-    max-width: 420px;
+    max-width: 320px;
   }
   .hec-pillars {
     grid-template-columns: 1fr;
@@ -1107,7 +1118,7 @@ p {
 
 @media (max-width: 480px) {
   .hero-logo {
-    max-width: 300px;
+    max-width: 240px;
   }
   .leadership-grid {
     grid-template-columns: 1fr;
