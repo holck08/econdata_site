@@ -66,8 +66,8 @@
 html {
   scroll-behavior: smooth;
   /* Em telas maiores que ~1265 px tudo cresce junto, mantendo as proporções do topo.
-     O limite por altura (vh) mantém o topo inteiro na primeira tela. */
-  font-size: clamp(16px, min(1.265vw, 2.6vh), 21px);
+     O limite por altura (vh) mantém o topo e a faixa de números inteiros na primeira tela. */
+  font-size: clamp(16px, min(1.265vw, 2.42vh), 21px);
   background-color: var(--bg-deep);
 }
 
@@ -134,7 +134,7 @@ p {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-subtle);
-  height: 70px;
+  height: 4.375rem;
 }
 
 .nav-container {
@@ -385,7 +385,7 @@ p {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 1.6vw, 1.75rem);
+  gap: clamp(0.9rem, 1.35vw, 1.75rem);
   list-style: none;
 }
 
@@ -446,10 +446,32 @@ p {
   border-color: var(--accent-cyan);
 }
 
+/* Primeira tela: topo + faixa de números. A partir de 660 px de altura os dois cabem
+   inteiros; abaixo disso o topo ocupa a tela toda e a faixa começa depois da dobra. */
+@media (min-width: 641px) {
+  .first-screen .hero {
+    display: flex;
+    align-items: center;
+    min-height: calc(100vh - 4.375rem);
+  }
+}
+
+@media (min-width: 1241px) and (min-height: 660px) {
+  .first-screen {
+    display: flex;
+    flex-direction: column;
+    min-height: min(100vh - 4.375rem, 52rem);
+  }
+  .first-screen .hero {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
 .hero {
   --hero-bg: var(--bg-deep);
   --hero-logo: #FFFFFF;
-  padding: 2.5rem 0;
+  padding: 1.25rem 0;
   background: var(--hero-bg);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -461,7 +483,7 @@ p {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.55fr 1fr;
+  grid-template-columns: 1.5fr 1fr;
   gap: 2.5rem;
   align-items: center;
 }
@@ -484,7 +506,7 @@ p {
 .hero-title {
   font-size: clamp(2.2rem, 3vw, 2.37rem);
   line-height: 1.1;
-  margin: 1rem 0;
+  margin: 0.85rem 0;
   font-weight: 800;
 }
 
@@ -506,10 +528,10 @@ p {
   background: var(--bg-card);
   border: 1px solid var(--border-blue);
   border-radius: 8px;
-  padding: 1.5rem;
+  padding: 1.25rem 1.4rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.8rem;
 }
 
 .hec-header {
@@ -517,7 +539,7 @@ p {
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid var(--border-subtle);
-  padding-bottom: 0.75rem;
+  padding-bottom: 0.65rem;
 }
 
 .hec-badge {
@@ -540,7 +562,7 @@ p {
   background: rgba(11, 25, 58, 0.5);
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
-  padding: 0.7rem 0.9rem;
+  padding: 0.6rem 0.9rem;
 }
 
 .hec-pillar-num {
@@ -559,9 +581,9 @@ p {
 }
 
 .hec-pillar-content p {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
-  line-height: 1.45;
+  line-height: 1.4;
 }
 
 .hec-footer {
@@ -569,7 +591,7 @@ p {
   align-items: center;
   justify-content: space-between;
   border-top: 1px solid var(--border-subtle);
-  padding-top: 0.75rem;
+  padding-top: 0.65rem;
   font-size: 0.78rem;
   color: var(--text-muted);
   letter-spacing: 0.03em;
@@ -583,7 +605,7 @@ p {
 }
 
 .stat-cell {
-  padding: 2rem 1.5rem;
+  padding: 1rem 1.25rem;
   border-right: 1px solid var(--border-subtle);
 }
 
@@ -592,7 +614,7 @@ p {
 }
 
 .stat-big {
-  font-size: 2.3rem;
+  font-size: 2rem;
   font-weight: 800;
   color: #FFFFFF;
   line-height: 1;
@@ -600,7 +622,7 @@ p {
 }
 
 .stat-desc {
-  font-size: 0.8125rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
   line-height: 1.4;
 }
@@ -1099,6 +1121,9 @@ p {
   .hero-grid, .footer-grid, .flow-steps, .ps-timeline {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+  .hero {
+    padding: 2.5rem 0;
   }
   .stats-strip {
     grid-template-columns: repeat(2, 1fr);
