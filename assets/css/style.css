@@ -20,6 +20,11 @@
   --accent-emerald: #10B981;
 
   --header-bg: rgba(9, 23, 54, 0.92);
+  --nav-hover-bg: rgba(148, 197, 255, 0.12);
+  --nav-console-bg: rgba(56, 189, 248, 0.12);
+  --nav-console-bg-hover: rgba(56, 189, 248, 0.26);
+  --switch-active-text: #091736;
+  --switch-border: rgba(255, 255, 255, 0.16);
   --drawer-bg: rgba(9, 23, 54, 0.98);
   --console-bg: #0A1839;
   --console-term-bg: #071230;
@@ -52,6 +57,11 @@
   --accent-emerald: #059669;
 
   --header-bg: rgba(255, 255, 255, 0.96);
+  --nav-hover-bg: rgba(0, 63, 171, 0.08);
+  --nav-console-bg: rgba(0, 63, 171, 0.07);
+  --nav-console-bg-hover: rgba(0, 63, 171, 0.17);
+  --switch-active-text: #FFFFFF;
+  --switch-border: #CBD5E1;
   --drawer-bg: #FFFFFF;
   --console-bg: #FFFFFF;
   --console-term-bg: #F8FAFC;
@@ -385,8 +395,14 @@ p {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: clamp(0.9rem, 1.35vw, 1.75rem);
+  gap: 0.82rem;
   list-style: none;
+}
+
+@media (max-width: 1270px) {
+  .nav-menu {
+    gap: 0.68rem;
+  }
 }
 
 .nav-link {
@@ -394,14 +410,51 @@ p {
   text-decoration: none;
   font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.015em;
   text-transform: uppercase;
   white-space: nowrap;
-  transition: color var(--duration-fast) var(--ease-out);
+  /* A margem negativa compensa o espaço interno: o sombreado não empurra os vizinhos */
+  padding: 0.45rem 0.38rem;
+  margin: 0 -0.38rem;
+  border-radius: 6px;
+  transition: color 180ms var(--ease-out), background-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link:focus-visible {
   color: var(--accent-cyan);
+  background: var(--nav-hover-bg);
+  box-shadow: 0 0 10px var(--nav-hover-bg);
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 1px;
+}
+
+/* Console R: botão, para se destacar dos links mesmo sem o mouse */
+.nav-link-console {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.5rem 0.6rem;
+  color: var(--accent-cyan);
+  font-weight: 700;
+  background: var(--nav-console-bg);
+  box-shadow: inset 0 0 0 1px var(--accent-cyan);
+}
+
+.nav-link-console svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+}
+
+.nav-link-console:hover,
+.nav-link-console:focus-visible {
+  background: var(--nav-console-bg-hover);
+  box-shadow: inset 0 0 0 1px var(--accent-cyan), 0 0 14px var(--nav-console-bg-hover);
 }
 
 .btn {
@@ -1579,29 +1632,103 @@ body.tab-console-active .console-section {
 }
 
 /* --- ESTILOS ESPECÍFICOS DO TEMA CLARO & BOTÃO DE TEMA E IDIOMA --- */
+/* Idioma e tema: cápsulas com um marcador que desliza para a opção ativa.
+   A posição vem dos atributos lang e data-theme da página. */
 .theme-toggle-btn,
 .lang-toggle-btn {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-main);
-  padding: 6px 10px;
-  border-radius: 6px;
+  display: flex;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 999px;
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  font-family: var(--font-mono);
-  transition: all var(--duration-fast) var(--ease-out);
 }
 
-.theme-toggle-btn:hover,
-.lang-toggle-btn:hover {
-  background: rgba(56, 189, 248, 0.15);
-  border-color: var(--accent-cyan);
-  color: var(--accent-cyan);
+.theme-toggle-btn:focus-visible,
+.lang-toggle-btn:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+.slide-switch {
+  --cell: 1.95rem;
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(2, var(--cell));
+  flex: none;
+  height: 1.8rem;
+  padding: 0.15rem;
+  border-radius: 999px;
+  background: var(--nav-hover-bg);
+  box-shadow: inset 0 0 0 1px var(--switch-border);
+  font-family: var(--font-brand);
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: box-shadow 180ms var(--ease-out);
+}
+
+.theme-switch {
+  --cell: 1.6rem;
+}
+
+.slide-switch::before {
+  content: "";
+  position: absolute;
+  top: 0.15rem;
+  bottom: 0.15rem;
+  left: 0.15rem;
+  width: var(--cell);
+  border-radius: 999px;
+  background: var(--accent-cyan);
+  transition: transform 260ms var(--ease-out);
+}
+
+html[lang="en"] .lang-switch::before,
+html:not([data-theme="light"]) .theme-switch::before {
+  transform: translateX(100%);
+}
+
+.slide-switch > span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: color 260ms var(--ease-out);
+}
+
+.slide-switch svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+html:not([lang="en"]) .lang-switch > :first-child,
+html[lang="en"] .lang-switch > :last-child,
+[data-theme="light"] .theme-switch > :first-child,
+html:not([data-theme="light"]) .theme-switch > :last-child {
+  color: var(--switch-active-text);
+}
+
+button:hover > .slide-switch,
+button:focus-visible > .slide-switch {
+  box-shadow: inset 0 0 0 1px var(--accent-cyan), 0 0 10px var(--nav-hover-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-switch::before {
+    transition: none;
+  }
+}
+
+/* Menu lateral: o texto diz para qual tema o botão muda */
+.theme-to-dark,
+[data-theme="light"] .theme-to-light {
+  display: none;
+}
+
+[data-theme="light"] .theme-to-dark {
+  display: inline;
 }
 
 [data-theme="light"] .header {

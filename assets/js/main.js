@@ -40,15 +40,10 @@ window.setLanguage = function(lang) {
     }
   });
 
-  // Atualiza labels dos botões de alternância de idioma
-  const navLangLabel = document.getElementById('langToggleLabel');
+  // O seletor BR / ENG se ajusta pelo CSS, a partir do atributo lang da página
   const drawerLangLabel = document.getElementById('drawerLangLabel');
-  const langFlag = document.getElementById('langToggleFlag');
-
-  if (navLangLabel) navLangLabel.textContent = currentLang === 'en' ? 'EN' : 'PT';
-  if (langFlag) langFlag.textContent = currentLang === 'en' ? '🇺🇸' : '🇧🇷';
   if (drawerLangLabel) {
-    drawerLangLabel.textContent = currentLang === 'en' ? '🇧🇷 Mudar para Português' : '🇺🇸 Switch to English';
+    drawerLangLabel.textContent = currentLang === 'en' ? 'Mudar para Português' : 'Switch to English';
   }
 };
 
@@ -78,18 +73,7 @@ window.setTheme = function(theme) {
   try {
     localStorage.setItem(THEME_STORAGE_KEY, isLight ? 'light' : 'dark');
   } catch (e) {}
-
-  const icon = document.getElementById('themeToggleIcon');
-  const drawerLabel = document.getElementById('drawerThemeLabel');
-  if (icon) icon.textContent = isLight ? '🌙' : '☀️';
-  if (drawerLabel) {
-    const currentLang = localStorage.getItem(LANG_STORAGE_KEY) || 'pt';
-    if (currentLang === 'en') {
-      drawerLabel.textContent = isLight ? '🌙 Switch to Dark Theme' : '☀️ Switch to Light Theme';
-    } else {
-      drawerLabel.textContent = isLight ? '🌙 Mudar para Tema Escuro' : '☀️ Mudar para Tema Claro';
-    }
-  }
+  // O seletor de tema e o texto do menu lateral se ajustam pelo CSS, a partir de data-theme
 };
 
 window.toggleTheme = function() {

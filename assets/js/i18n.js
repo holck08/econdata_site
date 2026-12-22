@@ -23,8 +23,8 @@ const TRANSLATIONS = {
     drawerConsole: "📊 Console R",
     drawerGithub: "Repositório GitHub",
     drawerLinkedin: "LinkedIn Institucional",
-    drawerThemeLight: "☀️ Mudar para Tema Claro",
-    drawerThemeDark: "🌙 Mudar para Tema Escuro",
+    drawerThemeLight: "Mudar para Tema Claro",
+    drawerThemeDark: "Mudar para Tema Escuro",
 
     // Hero Section
     heroDept: "DEPARTAMENTO DE ECONOMIA • PUC-RIO",
@@ -254,8 +254,8 @@ const TRANSLATIONS = {
     drawerConsole: "📊 R Console",
     drawerGithub: "GitHub Repository",
     drawerLinkedin: "Institutional LinkedIn",
-    drawerThemeLight: "☀️ Switch to Light Theme",
-    drawerThemeDark: "🌙 Switch to Dark Theme",
+    drawerThemeLight: "Switch to Light Theme",
+    drawerThemeDark: "Switch to Dark Theme",
 
     // Hero Section
     heroDept: "DEPARTMENT OF ECONOMICS • PUC-RIO",
