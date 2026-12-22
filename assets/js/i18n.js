@@ -4,7 +4,7 @@
 const TRANSLATIONS = {
   pt: {
     // Metadados & Navegação
-    siteTitle: "ECONDATA Analytics — Núcleo de Ciência de Dados PUC-Rio",
+    siteTitle: "Econdata Analytics",
     brandSubtitle: "CIÊNCIA DE DADOS • PUC-RIO",
     navDiretoria: "Diretoria",
     navCapacitacao: "Capacitação",
@@ -20,19 +20,18 @@ const TRANSLATIONS = {
     drawerAreas: "Vertentes Analíticas",
     drawerVisitas: "Visitas & Parceiros",
     drawerContato: "Contato & Redes",
-    drawerConsole: "📊 Console R",
+    drawerConsole: "Console R",
     drawerGithub: "Repositório GitHub",
     drawerLinkedin: "LinkedIn Institucional",
-    drawerThemeLight: "☀️ Mudar para Tema Claro",
-    drawerThemeDark: "🌙 Mudar para Tema Escuro",
+    drawerThemeLight: "Mudar para Tema Claro",
+    drawerThemeDark: "Mudar para Tema Escuro",
 
     // Hero Section
-    heroDept: "DEPARTAMENTO DE ECONOMIA • PUC-RIO",
     heroTitlePrefix: "CIÊNCIA DE DADOS APLICADA À ",
     heroTitleSpan: "ECONOMIA",
     heroTitleDot: ".",
     heroLead: "Núcleo discente de inteligência analítica da PUC-Rio. Desenvolvemos capacitação prática em IA, bancos de dados e programação estatística, conectando alunos de graduação às principais instituições do mercado de capitais e consultorias.",
-    heroBtnPrimary: "Ver Capacitação",
+    heroBtnPrimary: "Capacitação",
     heroBtnGhost: "Gestão 26.2",
     hecBadge: "GESTÃO VIGENTE • 2026.2",
     hecPillar1Title: "Formação Técnica Rigorosa",
@@ -94,13 +93,13 @@ const TRANSLATIONS = {
     // Pipeline Integrado
     pipeTag: "PIPELINE INTEGRADO",
     pipeTitle: "Banco de Dados na Prática — Fluxo de Trabalho",
-    pipeStep1Num: "01 · SQL",
+    pipeStep1Num: "1 · SQL",
     pipeStep1Title: "Consulta Direto na Fonte",
     pipeStep1Desc: "Consultar, filtrar, agregar e cruzar dados estruturados diretamente nos repositórios e bases relacionais.",
-    pipeStep2Num: "02 · BANCO DE DADOS",
+    pipeStep2Num: "2 · BANCO DE DADOS",
     pipeStep2Title: "Modelagem & Conexão",
     pipeStep2Desc: "Organizar relacionamentos, normalização e conectar as tabelas estruturais de cada projeto analítico.",
-    pipeStep3Num: "03 · POWER BI",
+    pipeStep3Num: "3 · POWER BI",
     pipeStep3Title: "Dashboards Interativos",
     pipeStep3Desc: "Transformar tabelas modeladas em painéis dinâmicos e intuitivos para tomada de decisão executiva.",
 
@@ -108,13 +107,13 @@ const TRANSLATIONS = {
     psTag: "INGRESSO DISCENTE",
     psTitle: "Processo Seletivo",
     psSubtitle: "Como ingressar no EconData Analytics da PUC-Rio. Avaliamos motivação, curiosidade analítica e potencial de aprendizado.",
-    ps1Badge: "ETAPA 01",
+    ps1Badge: "ETAPA 1",
     ps1Title: "Informações Iniciais",
     ps1Desc: "Preenchimento da ficha cadastral do candidato com dados acadêmicos, disponibilidade de horários e trajetória no curso de graduação.",
-    ps2Badge: "ETAPA 02",
+    ps2Badge: "ETAPA 2",
     ps2Title: "Questionário & Vídeo",
     ps2Desc: "Envio de questionário aprofundado de interesse e breve apresentação em vídeo demonstrando motivação, fit cultural e expectativas com o núcleo.",
-    ps3Badge: "ETAPA 03",
+    ps3Badge: "ETAPA 3",
     ps3Title: "Teste de Competências",
     ps3Desc: "Avaliação prática voltada ao raciocínio lógico, capacidade de resolução de problemas e aptidão para o aprendizado quantitativo.",
 
@@ -199,10 +198,10 @@ const TRANSLATIONS = {
     // Rodapé
     footerDept: "Núcleo de Ciência de Dados dos Alunos de Economia da Pontifícia Universidade Católica do Rio de Janeiro.",
     footerAddress: "Rua Marquês de São Vicente, 225 — Gávea, Rio de Janeiro - RJ, 22451-900",
-    footerNavTitle: "Navegação",
     footerContactTitle: "Contato & Redes Sociais",
     footerDeptLink: "Depto. de Economia PUC-Rio",
     footerCopy: "© 2026 ECONDATA Analytics • PUC-Rio",
+    consoleRLogo: "Logo do R (cores adaptadas)",
     footerHost: "Hospedado no GitHub Pages",
 
     // Console R
@@ -235,7 +234,7 @@ const TRANSLATIONS = {
 
   en: {
     // Metadata & Navigation
-    siteTitle: "ECONDATA Analytics — Data Science Hub at PUC-Rio",
+    siteTitle: "Econdata Analytics",
     brandSubtitle: "DATA SCIENCE • PUC-RIO",
     navDiretoria: "Board",
     navCapacitacao: "Training",
@@ -251,19 +250,18 @@ const TRANSLATIONS = {
     drawerAreas: "Analytical Areas",
     drawerVisitas: "Visits & Partners",
     drawerContato: "Contact & Social",
-    drawerConsole: "📊 R Console",
+    drawerConsole: "R Console",
     drawerGithub: "GitHub Repository",
     drawerLinkedin: "Institutional LinkedIn",
-    drawerThemeLight: "☀️ Switch to Light Theme",
-    drawerThemeDark: "🌙 Switch to Dark Theme",
+    drawerThemeLight: "Switch to Light Theme",
+    drawerThemeDark: "Switch to Dark Theme",
 
     // Hero Section
-    heroDept: "DEPARTMENT OF ECONOMICS • PUC-RIO",
     heroTitlePrefix: "DATA SCIENCE APPLIED TO ",
     heroTitleSpan: "ECONOMICS",
     heroTitleDot: ".",
     heroLead: "Student analytical intelligence hub at PUC-Rio. We develop hands-on training in AI, relational databases, and statistical programming, connecting undergraduate students to top financial institutions and management consulting firms.",
-    heroBtnPrimary: "Explore Training",
+    heroBtnPrimary: "Training",
     heroBtnGhost: "Leadership 26.2",
     hecBadge: "CURRENT LEADERSHIP • 2026.2",
     hecPillar1Title: "Rigorous Technical Training",
@@ -325,13 +323,13 @@ const TRANSLATIONS = {
     // Integrated Pipeline
     pipeTag: "INTEGRATED PIPELINE",
     pipeTitle: "Applied Relational Databases — Practical Workflow",
-    pipeStep1Num: "01 · SQL",
+    pipeStep1Num: "1 · SQL",
     pipeStep1Title: "Query Directly at the Source",
     pipeStep1Desc: "Query, filter, aggregate, and cross-examine structured data directly within relational warehouses.",
-    pipeStep2Num: "02 · DATABASE",
+    pipeStep2Num: "2 · DATABASE",
     pipeStep2Title: "Modeling & Relational Schemas",
     pipeStep2Desc: "Architect entity relationships, normalization, and connect structural tables for each analytical project.",
-    pipeStep3Num: "03 · POWER BI",
+    pipeStep3Num: "3 · POWER BI",
     pipeStep3Title: "Interactive Dashboards",
     pipeStep3Desc: "Transform modeled datasets into dynamic executive dashboards for data-driven strategic decisions.",
 
@@ -339,13 +337,13 @@ const TRANSLATIONS = {
     psTag: "STUDENT ADMISSIONS",
     psTitle: "Recruitment Process",
     psSubtitle: "How to join EconData Analytics at PUC-Rio. We evaluate motivation, analytical curiosity, and learning velocity.",
-    ps1Badge: "STAGE 01",
+    ps1Badge: "STAGE 1",
     ps1Title: "Candidate Profile",
     ps1Desc: "Submission of academic credentials, course trajectory, schedule availability, and initial background review.",
-    ps2Badge: "STAGE 02",
+    ps2Badge: "STAGE 2",
     ps2Title: "Questionnaire & Video Pitch",
     ps2Desc: "In-depth motivational questionnaire and brief video presentation showcasing cultural fit and goals with the hub.",
-    ps3Badge: "STAGE 03",
+    ps3Badge: "STAGE 3",
     ps3Title: "Analytical Assessment",
     ps3Desc: "Practical evaluation testing logical reasoning, problem-solving skills, and aptitude for quantitative learning.",
 
@@ -430,10 +428,10 @@ const TRANSLATIONS = {
     // Rodapé / Footer
     footerDept: "Data Science Hub of Economics Students at the Pontifical Catholic University of Rio de Janeiro (PUC-Rio).",
     footerAddress: "Rua Marquês de São Vicente, 225 — Gávea, Rio de Janeiro - RJ, 22451-900, Brazil",
-    footerNavTitle: "Navigation",
     footerContactTitle: "Contact & Social Media",
     footerDeptLink: "PUC-Rio Economics Dept.",
     footerCopy: "© 2026 ECONDATA Analytics • PUC-Rio",
+    consoleRLogo: "R logo (colors adapted)",
     footerHost: "Hosted on GitHub Pages",
 
     // Console R

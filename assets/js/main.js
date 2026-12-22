@@ -40,15 +40,10 @@ window.setLanguage = function(lang) {
     }
   });
 
-  // Atualiza labels dos botões de alternância de idioma
-  const navLangLabel = document.getElementById('langToggleLabel');
+  // O seletor BR / ENG se ajusta pelo CSS, a partir do atributo lang da página
   const drawerLangLabel = document.getElementById('drawerLangLabel');
-  const langFlag = document.getElementById('langToggleFlag');
-
-  if (navLangLabel) navLangLabel.textContent = currentLang === 'en' ? 'EN' : 'PT';
-  if (langFlag) langFlag.textContent = currentLang === 'en' ? '🇺🇸' : '🇧🇷';
   if (drawerLangLabel) {
-    drawerLangLabel.textContent = currentLang === 'en' ? '🇧🇷 Mudar para Português' : '🇺🇸 Switch to English';
+    drawerLangLabel.textContent = currentLang === 'en' ? 'Mudar para Português' : 'Switch to English';
   }
 };
 
@@ -78,18 +73,7 @@ window.setTheme = function(theme) {
   try {
     localStorage.setItem(THEME_STORAGE_KEY, isLight ? 'light' : 'dark');
   } catch (e) {}
-
-  const icon = document.getElementById('themeToggleIcon');
-  const drawerLabel = document.getElementById('drawerThemeLabel');
-  if (icon) icon.textContent = isLight ? '🌙' : '☀️';
-  if (drawerLabel) {
-    const currentLang = localStorage.getItem(LANG_STORAGE_KEY) || 'pt';
-    if (currentLang === 'en') {
-      drawerLabel.textContent = isLight ? '🌙 Switch to Dark Theme' : '☀️ Switch to Light Theme';
-    } else {
-      drawerLabel.textContent = isLight ? '🌙 Mudar para Tema Escuro' : '☀️ Mudar para Tema Claro';
-    }
-  }
+  // O seletor de tema e o texto do menu lateral se ajustam pelo CSS, a partir de data-theme
 };
 
 window.toggleTheme = function() {
@@ -116,6 +100,58 @@ window.showConsoleTab = function() {
 window.showMainFlow = function() {
   document.body.classList.remove('tab-console-active');
 };
+
+// Mantém a seção escolhida alinhada ao cabeçalho enquanto a página ainda muda de altura.
+// As fontes chegam depois do texto e alteram quebras de linha, o que deslocava a parada.
+(function keepSectionAligned() {
+  const main = document.querySelector('main') || document.body;
+  let target = null;
+  let timer = 0;
+  let pageReady = false;
+
+  const release = () => { target = null; };
+  const releaseSoon = () => {
+    clearTimeout(timer);
+    if (pageReady) timer = setTimeout(release, 1500);
+  };
+  const follow = (hash) => {
+    target = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    releaseSoon();
+  };
+  const distance = () => Math.abs(
+    target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginTop)
+  );
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (link && !e.defaultPrevented) follow(link.hash);
+  });
+  // Qualquer rolagem feita pela pessoa encerra o ajuste
+  ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach((type) => {
+    window.addEventListener(type, release, { passive: true });
+  });
+
+  // Endereço aberto com #secao. Ao recarregar, o navegador volta para onde a pessoa estava:
+  // só ajusta se ela estava nessa seção.
+  if (location.hash !== '#console') follow(location.hash);
+  const [entry] = performance.getEntriesByType('navigation');
+  const restoring = Boolean(entry) && entry.type !== 'navigate';
+
+  new ResizeObserver(() => {
+    if (!target || (!pageReady && restoring && distance() > 150)) return;
+    target.scrollIntoView();
+    releaseSoon();
+  }).observe(main);
+
+  const loaded = new Promise((resolve) => {
+    if (document.readyState === 'complete') resolve();
+    else window.addEventListener('load', resolve, { once: true });
+  });
+  Promise.all([loaded, document.fonts ? document.fonts.ready : null]).then(() => {
+    pageReady = true;
+    releaseSoon();
+  });
+})();
 
 // Controle do Menu Drawer (Idêntico ao site do Gama)
 window.openDrawer = function() {

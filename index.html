@@ -3,19 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ECONDATA Analytics — Núcleo de Ciência de Dados PUC-Rio</title>
+  <title>Econdata Analytics</title>
   <meta name="description" content="ECONDATA Analytics — Núcleo de Ciência de Dados dos Alunos de Economia da PUC-Rio. Modelagem empírica, capacitação técnica, inteligência artificial, bancos de dados e conexão direta com o mercado financeiro.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ECONDATA Analytics — PUC-Rio">
   <meta property="og:description" content="Núcleo de Ciência de Dados dos Alunos de Economia da PUC-Rio. Formação técnica rigorosa, diretoria 26.2 e projetos reais.">
   <meta property="og:url" content="https://daniei-adler.github.io/econdata_site/">
-  <link rel="icon" type="image/png" href="assets/img/econdata_logo_full.png">
+  <!-- Só na prévia do fork: fica fora dos buscadores, para não competir com o site oficial -->
+  <script>
+    if (location.hostname === 'holck08.github.io') {
+      document.head.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex, nofollow">');
+    }
+  </script>
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png?v=4">
+  <link rel="icon" type="image/png" sizes="24x24" href="assets/img/favicon-24.png?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=4">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png?v=4">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/img/favicon.png?v=4">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/img/favicon.svg?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=2.5">
+  <link rel="stylesheet" href="assets/css/style.css?v=4.7">
 </head>
 <body>
+
+  <!-- Símbolo do Econdata em vetor, usado no topo, no cabeçalho, no menu lateral e no rodapé -->
+  <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+    <symbol id="econdata-simbolo" viewBox="38 78 1185 1068">
+      <path fill="currentColor" fill-rule="evenodd" d="M753 78L269 161L38 529L143 926L457 1144L980 1028L1222 744L1185 585L1120 347ZM938 998L489 1098L781 812ZM185 910L339 812L409 968L459 1096ZM943 705L956 995L794 803ZM1170 745L973 977L960 701ZM633 631L772 799L484 1081ZM616 630L468 1076L353 806ZM652 630L931 695L785 791ZM346 790L306 576L605 619ZM89 566L310 811L177 897ZM92 545L289 575L332 790L330 800L322 802ZM941 680L660 614L897 481ZM405 402L294 559L103 530ZM311 561L426 399L608 602ZM1088 382L1144 581L1179 732L969 685ZM1072 377L956 676L912 473ZM847 357L893 466L667 593ZM859 348L1059 367L907 458ZM580 268L601 388L628 602L436 387ZM282 213L407 383L92 518ZM300 211L567 259L422 377ZM749 145L840 340L650 587ZM732 141L640 557L594 257ZM762 136L1054 349L853 331ZM729 123L583 246L305 195Z"/>
+    </symbol>
+    <!-- Logo do Departamento de Economia da PUC-Rio, em vetor a partir do arquivo do site oficial
+         (https://www.econ.puc-rio.br/), com a cor do tema no lugar do preto -->
+    <symbol id="logo-depto" viewBox="0 0 1200 318">
+      <path fill="currentColor" d="M74.9 48.2Q74.9 61.6 70.2 70.7Q65.5 79.8 56.2 84.4Q46.9 89 33.2 89H14.1V9H35.7Q48.5 9 57.2 13.5Q66 18 70.4 26.7Q74.9 35.4 74.9 48.2ZM69 48.5Q69 37 65.3 29.4Q61.6 21.7 53.9 17.8Q46.3 14 34.5 14H19.7V84H33Q51.1 84 60 75.1Q69 66.2 69 48.5ZM149.9 89H106.1V9H149.9V14.1H111.8V44.4H147.7V49.5H111.8V83.9H149.9ZM200.1 9Q214.3 9 221.5 14.5Q228.6 19.9 228.6 31.5Q228.6 37.4 226.7 42Q224.8 46.5 221 49.7Q217.2 52.8 211.6 54.4Q205.9 55.9 198.4 55.9H186.1V89H180.4V9ZM199.5 14H186.1V51H197.8Q205.6 51 211.2 49.2Q216.8 47.4 219.8 43.2Q222.8 39 222.8 31.7Q222.8 22.5 217.1 18.2Q211.4 14 199.5 14ZM308.7 89 297.8 60.7H264.2L253.1 89H247.4L278.8 8.7H284L314.6 89ZM296 55.6 285 25.6Q284.5 24.5 283.9 22.7Q283.3 20.9 282.6 18.8Q281.9 16.8 281.2 15Q280.7 16.9 280 18.8Q279.4 20.8 278.8 22.5Q278.2 24.3 277.6 25.7L266.1 55.6ZM357 9Q366.5 9 372.9 11.1Q379.3 13.2 382.5 17.9Q385.8 22.7 385.8 30.8Q385.8 36.9 383.5 41.2Q381.3 45.6 377.4 48.3Q373.5 51.1 368.5 52.6L390.4 89H383.7L363.1 54.2H343.2V89H337.6V9ZM356.5 14H343.2V49.2H359.2Q369 49.2 374.5 44.5Q380 39.8 380 31Q380 21.3 374.2 17.6Q368.4 14 356.5 14ZM437.8 89H432.2V14.1H406.2V9H463.8V14.1H437.8ZM538.7 89 527.8 60.7H494.2L483.1 89H477.4L508.8 8.7H514L544.6 89ZM526 55.6 515 25.6Q514.5 24.5 513.9 22.7Q513.3 20.9 512.6 18.8Q511.9 16.8 511.2 15Q510.7 16.9 510 18.8Q509.4 20.8 508.8 22.5Q508.2 24.3 507.6 25.7L496.1 55.6ZM603.1 89 573.7 15.1H573.4Q573.5 17.2 573.6 19.4Q573.7 21.6 573.8 24Q573.8 26.4 573.8 29V89H568.5V9H577L605.3 80.2H605.7L634.2 9H642.5V89H637V28.4Q637 26.2 637.1 24Q637.1 21.7 637.2 19.5Q637.3 17.3 637.4 15.2H637.1L607.6 89ZM721.4 89H677.6V9H721.4V14.1H683.3V44.4H719.2V49.5H683.3V83.9H721.4ZM810.1 89H804.4L757.1 18.2H756.8Q756.9 21.2 757 24.2Q757.1 27.3 757.2 30.5Q757.3 33.7 757.3 37.1V89H751.9V9H757.7L804.8 79.5H805.1Q805 77.1 804.9 74Q804.9 70.8 804.8 67.4Q804.7 64.1 804.7 61.1V9H810.1ZM865.8 89H860.2V14.1H834.2V9H891.8V14.1H865.8ZM983.8 48.9Q983.8 58 981.6 65.6Q979.3 73.1 974.8 78.6Q970.4 84.1 963.6 87.1Q956.9 90.1 948 90.1Q939.1 90.1 932.3 87.1Q925.6 84.1 921.1 78.6Q916.7 73.1 914.4 65.5Q912.2 57.9 912.2 48.8Q912.2 36.6 916.3 27.4Q920.4 18.1 928.5 12.9Q936.6 7.7 948.5 7.7Q959.8 7.7 967.8 12.7Q975.7 17.6 979.7 26.9Q983.8 36.1 983.8 48.9ZM918.1 48.8Q918.1 59.6 921.3 67.7Q924.6 75.9 931.2 80.5Q937.9 85.1 948.1 85.1Q958.4 85.1 965 80.6Q971.6 76 974.8 67.9Q978 59.7 978 48.9Q978 31.8 970.5 22.3Q963 12.8 948.5 12.8Q938.2 12.8 931.5 17.4Q924.7 21.9 921.4 30Q918.1 38.1 918.1 48.8ZM1116.9 48.2Q1116.9 61.6 1112.2 70.7Q1107.5 79.8 1098.2 84.4Q1088.9 89 1075.2 89H1056.1V9H1077.7Q1090.5 9 1099.2 13.5Q1108 18 1112.4 26.7Q1116.9 35.4 1116.9 48.2ZM1111 48.5Q1111 37 1107.3 29.4Q1103.6 21.7 1095.9 17.8Q1088.3 14 1076.5 14H1061.7V84H1075Q1093.1 84 1102 75.1Q1111 66.2 1111 48.5ZM1180.9 89H1137.1V9H1180.9V14.1H1142.8V44.4H1178.7V49.5H1142.8V83.9H1180.9ZM109.1 315H12.9V145H109.1V168.5H40.8V214.7H104.8V238H40.8V291.4H109.1ZM206.2 166.3Q194 166.3 184.4 170.7Q174.8 175.1 168.1 183.4Q161.5 191.7 158 203.5Q154.5 215.3 154.5 230.1Q154.5 249.9 160.1 264.1Q165.7 278.4 177.1 286Q188.5 293.6 205.9 293.6Q216.7 293.6 227 291.5Q237.2 289.4 248.1 285.8V309.5Q237.8 313.6 227.2 315.5Q216.6 317.3 202.8 317.3Q176.7 317.3 159.6 306.5Q142.4 295.7 134 276Q125.6 256.4 125.6 230Q125.6 210.7 130.9 194.7Q136.3 178.6 146.5 166.9Q156.7 155.2 171.8 148.9Q186.9 142.6 206.3 142.6Q219.1 142.6 231.5 145.4Q243.8 148.3 254.4 153.5L244.7 176.5Q235.8 172.3 226.2 169.3Q216.5 166.3 206.2 166.3ZM423.5 229.8Q423.5 249.4 418.6 265.5Q413.7 281.6 403.8 293.2Q393.9 304.8 379 311Q364.1 317.3 344.1 317.3Q323.8 317.3 308.8 311Q293.9 304.8 284.1 293.1Q274.2 281.5 269.3 265.3Q264.5 249.2 264.5 229.5Q264.5 203.3 273.1 183.7Q281.8 164.1 299.5 153.2Q317.3 142.3 344.3 142.3Q370.9 142.3 388.4 153.1Q406 164 414.8 183.5Q423.5 203.1 423.5 229.8ZM293.8 229.8Q293.8 249.4 299.1 263.8Q304.5 278.1 315.6 285.9Q326.7 293.6 344.1 293.6Q361.7 293.6 372.7 285.9Q383.8 278.1 389 263.8Q394.2 249.4 394.2 229.8Q394.2 199.9 382.3 183Q370.4 166 344.3 166Q326.9 166 315.7 173.7Q304.5 181.4 299.1 195.6Q293.8 209.9 293.8 229.8ZM589.4 315H555.1L471.9 179.3H470.8Q471.3 186.2 471.7 193.8Q472.1 201.5 472.4 209.7Q472.7 217.8 472.9 226.2V315H447.6V145H481.6L564.8 279.8H565.6Q565.4 273.8 565 266.2Q564.7 258.5 564.4 250.3Q564.1 242.1 564 234.4V145H589.4ZM773.5 229.8Q773.5 249.4 768.6 265.5Q763.7 281.6 753.8 293.2Q743.9 304.8 729 311Q714.1 317.3 694.1 317.3Q673.8 317.3 658.8 311Q643.9 304.8 634.1 293.1Q624.2 281.5 619.3 265.3Q614.5 249.2 614.5 229.5Q614.5 203.3 623.1 183.7Q631.8 164.1 649.5 153.2Q667.3 142.3 694.3 142.3Q720.9 142.3 738.4 153.1Q756 164 764.8 183.5Q773.5 203.1 773.5 229.8ZM643.8 229.8Q643.8 249.4 649.1 263.8Q654.5 278.1 665.6 285.9Q676.7 293.6 694.1 293.6Q711.7 293.6 722.7 285.9Q733.8 278.1 739 263.8Q744.2 249.4 744.2 229.8Q744.2 199.9 732.3 183Q720.4 166 694.3 166Q676.9 166 665.7 173.7Q654.5 181.4 649.1 195.6Q643.8 209.9 643.8 229.8ZM871.5 315 822.5 173H821.5Q821.8 177.8 822.3 186Q822.8 194.3 823.1 203.7Q823.5 213.1 823.5 221.7V315H798.1V145H837.3L884.4 280.7H885.1L933.8 145H972.9V315H946.3V220.3Q946.3 212.6 946.5 203.5Q946.8 194.4 947.2 186.3Q947.7 178.1 947.9 173.3H947L896.1 315ZM1005.5 315V145H1033.5V315ZM1171 315 1154.4 267.8H1089.4L1072.8 315H1043.3L1106.6 144.3H1137.5L1200.7 315ZM1147.2 243.8 1131 197.3Q1130.1 194.3 1128.3 188.8Q1126.6 183.3 1124.8 177.5Q1123.1 171.7 1121.9 167.8Q1120.8 172.6 1119.1 178.4Q1117.4 184.3 1115.8 189.4Q1114.3 194.5 1113.5 197.3L1097.2 243.8Z"/>
+    </symbol>
+    <!-- Logo do R, © 2016 The R Foundation, CC BY-SA 4.0 (https://www.r-project.org/logo/).
+         Adaptada: cores do tema no lugar dos degradês originais; mesma forma, mesma licença. -->
+    <symbol id="logo-r" viewBox="0 0 724 561">
+      <path fill="var(--r-logo-ring)" fill-rule="evenodd" d="M361.453,485.937 C162.329,485.937 0.906,377.828 0.906,244.469 C0.906,111.109 162.329,3.000 361.453,3.000 C560.578,3.000 722.000,111.109 722.000,244.469 C722.000,377.828 560.578,485.937 361.453,485.937 ZM416.641,97.406 C265.289,97.406 142.594,171.314 142.594,262.484 C142.594,353.654 265.289,427.562 416.641,427.562 C567.992,427.562 679.687,377.033 679.687,262.484 C679.687,147.971 567.992,97.406 416.641,97.406 Z"/>
+      <path fill="var(--r-logo-letter)" fill-rule="evenodd" d="M550.000,377.000 C550.000,377.000 571.822,383.585 584.500,390.000 C588.899,392.226 596.510,396.668 602.000,402.500 C607.378,408.212 610.000,414.000 610.000,414.000 L696.000,559.000 L557.000,559.062 L492.000,437.000 C492.000,437.000 478.690,414.131 470.500,407.500 C463.668,401.969 460.755,400.000 454.000,400.000 C449.298,400.000 420.974,400.000 420.974,400.000 L421.000,558.974 L298.000,559.026 L298.000,152.938 L545.000,152.938 C545.000,152.938 657.500,154.967 657.500,262.000 C657.500,369.033 550.000,377.000 550.000,377.000 ZM496.500,241.024 L422.037,240.976 L422.000,310.026 L496.500,310.002 C496.500,310.002 531.000,309.895 531.000,274.877 C531.000,239.155 496.500,241.024 496.500,241.024 Z"/>
+    </symbol>
+    <symbol id="icone-sol" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8ZM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>
+    </symbol>
+    <symbol id="icone-lua" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/>
+    </symbol>
+  </svg>
 
   <header class="header">
     <div class="container nav-container">
@@ -27,9 +62,9 @@
         </button>
 
         <a href="#" class="brand" onclick="showMainFlow()">
-          <img src="assets/img/econdata_logo_full.png" alt="Logo EconData Analytics" class="brand-logo-img">
+          <svg class="brand-symbol" viewBox="0 0 1185 1068" aria-hidden="true"><use href="#econdata-simbolo"/></svg>
           <div class="brand-text-block">
-            <span class="brand-title">ECONDATA</span>
+            <span class="brand-title">ECONDATA<span class="brand-title-sub">Analytics</span></span>
             <span class="brand-subtitle" data-i18n="brandSubtitle">CIÊNCIA DE DADOS • PUC-RIO</span>
           </div>
         </a>
@@ -43,16 +78,15 @@
           <li><a href="#projetos" class="nav-link" onclick="showMainFlow()" data-i18n="navProjetos">Projetos</a></li>
           <li><a href="#visitas" class="nav-link" onclick="showMainFlow()" data-i18n="navMercado">Mercado</a></li>
           <li><a href="#contato" class="nav-link" onclick="showMainFlow()" data-i18n="navContato">Contato</a></li>
-          <li><a href="#console" class="nav-link" onclick="showConsoleTab(); return false;" style="color: var(--accent-cyan); font-weight: 700;" data-i18n="navConsole">Console R</a></li>
+          <li><a href="#console" class="nav-link nav-link-console" onclick="showConsoleTab(); return false;"><span class="sr-only" data-i18n="navConsole">Console R</span><span class="console-label" aria-hidden="true"><span>Console</span><svg viewBox="0 0 724 561"><use href="#logo-r"/></svg></span></a></li>
           <li>
             <button class="lang-toggle-btn" id="langToggleBtn" onclick="toggleLanguage()" aria-label="Alternar Idioma (PT/EN)" title="Switch Language / Alternar Idioma">
-              <span id="langToggleFlag">🇧🇷</span>
-              <span id="langToggleLabel">PT</span>
+              <span class="slide-switch lang-switch" aria-hidden="true"><span>BR</span><span>ENG</span></span>
             </button>
           </li>
           <li>
             <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Alternar Tema Claro/Escuro" title="Alternar Tema Claro/Escuro">
-              <span id="themeToggleIcon">☀️</span>
+              <span class="slide-switch theme-switch" aria-hidden="true"><span><svg viewBox="0 0 24 24"><use href="#icone-sol"/></svg></span><span><svg viewBox="0 0 24 24"><use href="#icone-lua"/></svg></span></span>
             </button>
           </li>
         </ul>
@@ -64,10 +98,10 @@
   <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Menu Lateral">
     <div class="drawer-header">
-      <div class="brand" style="gap: 0.65rem;">
-        <img src="assets/img/econdata_logo_full.png" alt="Logo EconData" style="height: 30px; width: auto; border-radius: 3px;">
+      <div class="brand">
+        <svg class="brand-symbol" viewBox="0 0 1185 1068" aria-hidden="true"><use href="#econdata-simbolo"/></svg>
         <div class="brand-text-block">
-          <span style="font-size: 1rem; font-weight: 800; color: var(--text-heading);">ECONDATA</span>
+          <span class="brand-title">ECONDATA<span class="brand-title-sub">Analytics</span></span>
           <span style="font-size: 0.6rem; color: var(--text-muted); font-family: var(--font-mono);">PUC-RIO</span>
         </div>
       </div>
@@ -97,13 +131,13 @@
         <span data-i18n="drawerContato">Contato & Redes</span> <span>→</span>
       </a>
       <a href="#console" class="drawer-item-btn highlight-console" onclick="showConsoleTab(); closeDrawer(); return false;">
-        <span data-i18n="drawerConsole">📊 Console R</span> <span>→</span>
+        <span><span class="sr-only" data-i18n="drawerConsole">Console R</span><span class="console-label" aria-hidden="true"><span>Console</span><svg viewBox="0 0 724 561"><use href="#logo-r"/></svg></span></span> <span>→</span>
       </a>
       <button class="drawer-item-btn" onclick="toggleLanguage()" style="margin-top: 0.5rem; border: 1px dashed var(--border-blue);">
-        <span id="drawerLangLabel">🇺🇸 Switch to English</span> <span>🌐</span>
+        <span id="drawerLangLabel">Switch to English</span> <span class="slide-switch lang-switch" aria-hidden="true"><span>BR</span><span>ENG</span></span>
       </button>
       <button class="drawer-item-btn" onclick="toggleTheme()" style="margin-top: 0.35rem; border: 1px dashed var(--border-subtle);">
-        <span id="drawerThemeLabel">☀️ Mudar para Tema Claro</span> <span>🌓</span>
+        <span><span class="theme-to-light" data-i18n="drawerThemeLight">Mudar para Tema Claro</span><span class="theme-to-dark" data-i18n="drawerThemeDark">Mudar para Tema Escuro</span></span> <span class="slide-switch theme-switch" aria-hidden="true"><span><svg viewBox="0 0 24 24"><use href="#icone-sol"/></svg></span><span><svg viewBox="0 0 24 24"><use href="#icone-lua"/></svg></span></span>
       </button>
     </nav>
 
@@ -121,19 +155,25 @@
 
   <!-- Conteúdo Principal do Site (Fluxo Contínuo) -->
   <main class="main-content-flow" id="mainFlow">
+  <div class="first-screen">
   <section class="hero">
     <div class="container hero-grid">
-      <div>
-        <div class="mono-tag" data-i18n="heroDept">DEPARTAMENTO DE ECONOMIA • PUC-RIO</div>
-        <h1 class="hero-title">
-          <span data-i18n="heroTitlePrefix">CIÊNCIA DE DADOS APLICADA À </span><span data-i18n="heroTitleSpan">ECONOMIA</span><span data-i18n="heroTitleDot">.</span>
-        </h1>
-        <p class="hero-lead" data-i18n="heroLead">
-          Núcleo discente de inteligência analítica da PUC-Rio. Desenvolvemos capacitação prática em IA, bancos de dados e programação estatística, conectando alunos de graduação às principais instituições do mercado de capitais e consultorias.
-        </p>
-        <div class="hero-actions">
-          <a href="#capacitacao" class="btn btn-primary" data-i18n="heroBtnPrimary">Ver Capacitação</a>
-          <a href="#diretoria" class="btn btn-ghost" data-i18n="heroBtnGhost">Gestão 26.2</a>
+      <div class="hero-main">
+        <!-- Símbolo oficial em vetor: a cor vem do tema (branco no escuro, azul no claro) -->
+        <svg class="hero-logo" viewBox="0 0 1185 1068" role="img" aria-label="Logo do Econdata Analytics">
+          <use href="#econdata-simbolo"/>
+        </svg>
+        <div class="hero-text">
+          <h1 class="hero-title">
+            <span data-i18n="heroTitlePrefix">CIÊNCIA DE DADOS APLICADA À </span><span data-i18n="heroTitleSpan">ECONOMIA</span><span data-i18n="heroTitleDot">.</span>
+          </h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            Núcleo discente de inteligência analítica da PUC-Rio. Desenvolvemos capacitação prática em IA, bancos de dados e programação estatística, conectando alunos de graduação às principais instituições do mercado de capitais e consultorias.
+          </p>
+          <div class="hero-actions">
+            <a href="#capacitacao" class="btn btn-primary" data-i18n="heroBtnPrimary">Capacitação</a>
+            <a href="#diretoria" class="btn btn-ghost" data-i18n="heroBtnGhost">Gestão 26.2</a>
+          </div>
         </div>
       </div>
 
@@ -144,21 +184,21 @@
         </div>
         <div class="hec-pillars">
           <div class="hec-pillar-item">
-            <span class="hec-pillar-num">01</span>
+            <span class="hec-pillar-num">1</span>
             <div class="hec-pillar-content">
               <h4 data-i18n="hecPillar1Title">Formação Técnica Rigorosa</h4>
               <p data-i18n="hecPillar1Desc">Módulos de IA prática (LLMs e agentes), SQL direto na fonte, Power BI, Excel analítico e R com dplyr.</p>
             </div>
           </div>
           <div class="hec-pillar-item">
-            <span class="hec-pillar-num">02</span>
+            <span class="hec-pillar-num">2</span>
             <div class="hec-pillar-content">
               <h4 data-i18n="hecPillar2Title">Conexão com o Mercado</h4>
               <p data-i18n="hecPillar2Desc">Workshops, visitas institucionais e conferências com as maiores gestoras, bancos e consultorias do país.</p>
             </div>
           </div>
           <div class="hec-pillar-item">
-            <span class="hec-pillar-num">03</span>
+            <span class="hec-pillar-num">3</span>
             <div class="hec-pillar-content">
               <h4 data-i18n="hecPillar3Title">Pesquisa & Código Aberto</h4>
               <p data-i18n="hecPillar3Desc">Projetos empíricos reais e ferramentas públicas como o pacote brfinance para séries macroeconômicas.</p>
@@ -191,6 +231,7 @@
       <div class="stat-desc" data-i18n="stat4Desc">Foco em dados econômicos reais, código reprodutível e rigor metodológico.</div>
     </div>
   </section>
+  </div>
 
   <section class="section" id="diretoria">
     <div class="container">
@@ -300,7 +341,7 @@
     </div>
   </section>
 
-  <section class="section" id="capacitacao">
+  <section class="section com-esfera" id="capacitacao">
     <div class="container">
       <div class="section-head">
         <span class="mono-tag" data-i18n="capTag">FORMAÇÃO TÉCNICA CONTINUADA</span>
@@ -357,17 +398,17 @@
         </div>
         <div class="flow-steps">
           <div class="flow-step-card">
-            <span class="flow-step-num" data-i18n="pipeStep1Num">01 · SQL</span>
+            <span class="flow-step-num" data-i18n="pipeStep1Num">1 · SQL</span>
             <h4 data-i18n="pipeStep1Title">Consulta Direto na Fonte</h4>
             <p data-i18n="pipeStep1Desc">Consultar, filtrar, agregar e cruzar dados estruturados diretamente nos repositórios e bases relacionais.</p>
           </div>
           <div class="flow-step-card">
-            <span class="flow-step-num" data-i18n="pipeStep2Num">02 · BANCO DE DADOS</span>
+            <span class="flow-step-num" data-i18n="pipeStep2Num">2 · BANCO DE DADOS</span>
             <h4 data-i18n="pipeStep2Title">Modelagem & Conexão</h4>
             <p data-i18n="pipeStep2Desc">Organizar relacionamentos, normalização e conectar as tabelas estruturais de cada projeto analítico.</p>
           </div>
           <div class="flow-step-card">
-            <span class="flow-step-num" data-i18n="pipeStep3Num">03 · POWER BI</span>
+            <span class="flow-step-num" data-i18n="pipeStep3Num">3 · POWER BI</span>
             <h4 data-i18n="pipeStep3Title">Dashboards Interativos</h4>
             <p data-i18n="pipeStep3Desc">Transformar tabelas modeladas em painéis dinâmicos e intuitivos para tomada de decisão executiva.</p>
           </div>
@@ -386,19 +427,19 @@
 
       <div class="ps-timeline">
         <div class="ps-card">
-          <span class="ps-badge" data-i18n="ps1Badge">ETAPA 01</span>
+          <span class="ps-badge" data-i18n="ps1Badge">ETAPA 1</span>
           <h3 class="ps-title" data-i18n="ps1Title">Informações Iniciais</h3>
           <p class="ps-desc" data-i18n="ps1Desc">Preenchimento da ficha cadastral do candidato com dados acadêmicos, disponibilidade de horários e trajetória no curso de graduação.</p>
         </div>
 
         <div class="ps-card">
-          <span class="ps-badge" data-i18n="ps2Badge">ETAPA 02</span>
+          <span class="ps-badge" data-i18n="ps2Badge">ETAPA 2</span>
           <h3 class="ps-title" data-i18n="ps2Title">Questionário & Vídeo</h3>
           <p class="ps-desc" data-i18n="ps2Desc">Envio de questionário aprofundado de interesse e breve apresentação em vídeo demonstrando motivação, fit cultural e expectativas com o núcleo.</p>
         </div>
 
         <div class="ps-card">
-          <span class="ps-badge" data-i18n="ps3Badge">ETAPA 03</span>
+          <span class="ps-badge" data-i18n="ps3Badge">ETAPA 3</span>
           <h3 class="ps-title" data-i18n="ps3Title">Teste de Competências</h3>
           <p class="ps-desc" data-i18n="ps3Desc">Avaliação prática voltada ao raciocínio lógico, capacidade de resolução de problemas e aptidão para o aprendizado quantitativo.</p>
         </div>
@@ -406,7 +447,7 @@
     </div>
   </section>
 
-  <section class="section" id="projetos">
+  <section class="section com-esfera" id="projetos">
     <div class="container">
       <div class="section-head">
         <span class="mono-tag" data-i18n="projTag">PESQUISA & PRODUÇÃO</span>
@@ -554,7 +595,7 @@
     </div>
   </section>
 
-  <section class="section" id="visitas">
+  <section class="section com-esfera" id="visitas">
     <div class="container">
       <div class="section-head">
         <span class="mono-tag" data-i18n="visitasTag">CONEXÃO COM O MERCADO</span>
@@ -631,13 +672,13 @@
     </div>
   </section>
 
-  <footer class="footer" id="contato">
+  <footer class="footer com-esfera" id="contato">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
-            <img src="assets/img/econdata_logo_full.png" alt="Logo EconData Analytics" style="width: auto; height: 28px; border-radius: 3px;">
-            <span style="font-weight: 800; font-size: 1rem; letter-spacing: 0.04em;">ECONDATA ANALYTICS</span>
+          <div class="brand" style="margin-bottom: 0.75rem;">
+            <svg class="brand-symbol" viewBox="0 0 1185 1068" aria-hidden="true"><use href="#econdata-simbolo"/></svg>
+            <span class="brand-title">ECONDATA<span class="brand-title-sub">Analytics</span></span>
           </div>
           <p style="font-size: 0.85rem; max-width: 38ch;" data-i18n="footerDept">
             Núcleo de Ciência de Dados dos Alunos de Economia da Pontifícia Universidade Católica do Rio de Janeiro.
@@ -647,25 +688,27 @@
           </p>
         </div>
 
-        <div class="footer-col">
-          <h5 data-i18n="footerNavTitle">Navegação</h5>
-          <ul class="footer-links">
-            <li><a href="#diretoria" data-i18n="drawerDiretoria">Diretoria (2026.2)</a></li>
-            <li><a href="#capacitacao" data-i18n="drawerCapacitacao">Capacitação & IA</a></li>
-            <li><a href="#processo-seletivo" data-i18n="navProcessoSeletivo">Processo Seletivo</a></li>
-            <li><a href="#projetos" data-i18n="drawerProjetos">Projetos & brfinance</a></li>
-            <li><a href="#console" onclick="showConsoleTab(); return false;" data-i18n="navConsole">Console R (WebAssembly)</a></li>
-            <li><a href="#areas" data-i18n="drawerAreas">Áreas de Atuação</a></li>
-            <li><a href="#visitas" data-i18n="drawerVisitas">Mercado & Parceiros</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h5 data-i18n="footerContactTitle">Contato & Redes Sociais</h5>
-          <ul class="footer-links">
-            <li><a href="https://www.instagram.com/econdata_analytics/" target="_blank" rel="noopener noreferrer">Instagram • @econdata_analytics</a></li>
-            <li><a href="https://br.linkedin.com/company/econdata-analytics" target="_blank" rel="noopener noreferrer">LinkedIn • EconData Analytics</a></li>
-            <li><a href="https://www.econ.puc-rio.br/graduacao/nucleos/" target="_blank" rel="noopener noreferrer" data-i18n="footerDeptLink">Depto. de Economia PUC-Rio</a></li>
+        <div class="footer-contact">
+          <h2 class="footer-contact-title" data-i18n="footerContactTitle">Contato & Redes Sociais</h2>
+          <ul class="contact-cards">
+            <li>
+              <a class="contact-card" href="https://www.econ.puc-rio.br/graduacao/nucleos/" target="_blank" rel="noopener noreferrer">
+                <span class="sr-only" data-i18n="footerDeptLink">Depto. de Economia PUC-Rio</span>
+                <span aria-hidden="true"><svg class="dept-logo" viewBox="0 0 1200 318"><use href="#logo-depto"/></svg> <span class="contact-detail">PUC-Rio</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="contact-card" href="https://br.linkedin.com/company/econdata-analytics" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                <span><strong>LinkedIn</strong> <span class="contact-detail">EconData Analytics</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="contact-card" href="https://www.instagram.com/econdata_analytics/" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8h.01"/></svg>
+                <span><strong>Instagram</strong> <span class="contact-detail">@econdata_analytics</span></span>
+              </a>
+            </li>
           </ul>
         </div>
       </div>
@@ -808,12 +851,13 @@
           </div>
         </div>
       </div>
+      <p class="logo-credit"><span data-i18n="consoleRLogo">Logo do R (cores adaptadas)</span> © <a href="https://www.r-project.org/logo/" target="_blank" rel="noopener noreferrer">The R Foundation</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>
     </div>
   </section>
 
   <!-- Scripts do Site e Console R WebAssembly -->
-  <script src="assets/js/i18n.js"></script>
-  <script src="assets/js/main.js?v=2.0" defer></script>
+  <script src="assets/js/i18n.js?v=3.6"></script>
+  <script src="assets/js/main.js?v=2.2" defer></script>
   <script src="assets/js/termo-words.js" defer></script>
   <script src="assets/js/termo-game.js" defer></script>
   <script src="assets/js/lig4-game.js" defer></script>
@@ -821,6 +865,6 @@
   <script src="assets/js/damas-game.js?v=2.1" defer></script>
   <script src="assets/js/quiz-game.js?v=2.0" defer></script>
   <script src="assets/js/toupeira-game.js" defer></script>
-  <script type="module" src="assets/js/console-webr.js?v=3.0"></script>
+  <script type="module" src="assets/js/console-webr.js?v=3.2"></script>
 </body>
 </html>
