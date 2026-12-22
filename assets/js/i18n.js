@@ -27,7 +27,6 @@ const TRANSLATIONS = {
     drawerThemeDark: "Mudar para Tema Escuro",
 
     // Hero Section
-    heroDept: "DEPARTAMENTO DE ECONOMIA • PUC-RIO",
     heroTitlePrefix: "CIÊNCIA DE DADOS APLICADA À ",
     heroTitleSpan: "ECONOMIA",
     heroTitleDot: ".",
@@ -259,7 +258,6 @@ const TRANSLATIONS = {
     drawerThemeDark: "Switch to Dark Theme",
 
     // Hero Section
-    heroDept: "DEPARTMENT OF ECONOMICS • PUC-RIO",
     heroTitlePrefix: "DATA SCIENCE APPLIED TO ",
     heroTitleSpan: "ECONOMICS",
     heroTitleDot: ".",
