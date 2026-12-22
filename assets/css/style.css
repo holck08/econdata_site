@@ -208,6 +208,11 @@ p {
   box-shadow: 12px 0 35px rgba(0, 0, 0, 0.65);
 }
 
+/* Fechado, o menu fica fora da tela, mas a sombra ainda aparecia na borda esquerda */
+.side-drawer:not(.is-open) {
+  box-shadow: none !important;
+}
+
 .side-drawer.is-open {
   transform: translateX(0);
 }
@@ -412,26 +417,54 @@ p {
 }
 
 .hero {
-  padding: 5rem 0 4rem;
+  --hero-bg: #152958;
+  --hero-logo: #FFFFFF;
+  padding: 4rem 0;
+  background: var(--hero-bg);
   border-bottom: 1px solid var(--border-subtle);
+}
+
+[data-theme="light"] .hero {
+  --hero-bg: #FFFFFF;
+  --hero-logo: #003FAB;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 3.5rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
   align-items: center;
 }
 
+.hero-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--hero-logo);
+}
+
 .hero-title {
-  font-size: clamp(2.3rem, 4.5vw, 3.4rem);
-  line-height: 1.12;
-  margin: 1rem 0 1.25rem;
-  font-weight: 800;
+  font-size: clamp(2.6rem, 5.2vw, 4.2rem);
+  line-height: 1;
+  margin-bottom: 1.25rem;
+  font-weight: 700;
+  text-transform: none;
 }
 
 .hero-title span {
-  color: var(--accent-cyan);
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.55em;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.hero-tagline {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-heading);
+  margin-bottom: 1rem;
 }
 
 .hero-lead {
@@ -446,6 +479,11 @@ p {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
+}
+
+.hero-pillars {
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .hero-executive-card {
@@ -479,8 +517,8 @@ p {
 }
 
 .hec-pillars {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.75rem;
 }
 
@@ -1041,6 +1079,15 @@ p {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
+  .hero {
+    padding: 2.5rem 0;
+  }
+  .hero-logo {
+    max-width: 420px;
+  }
+  .hec-pillars {
+    grid-template-columns: 1fr;
+  }
   .stats-strip {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1059,6 +1106,9 @@ p {
 }
 
 @media (max-width: 480px) {
+  .hero-logo {
+    max-width: 300px;
+  }
   .leadership-grid {
     grid-template-columns: 1fr;
   }
