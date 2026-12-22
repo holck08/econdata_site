@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=3.9">
+  <link rel="stylesheet" href="assets/css/style.css?v=4.0">
 </head>
 <body>
 
@@ -61,7 +61,7 @@
           <li><a href="#projetos" class="nav-link" onclick="showMainFlow()" data-i18n="navProjetos">Projetos</a></li>
           <li><a href="#visitas" class="nav-link" onclick="showMainFlow()" data-i18n="navMercado">Mercado</a></li>
           <li><a href="#contato" class="nav-link" onclick="showMainFlow()" data-i18n="navContato">Contato</a></li>
-          <li><a href="#console" class="nav-link nav-link-console" onclick="showConsoleTab(); return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l6 6-6 6M12 19h8"/></svg><span data-i18n="navConsole">Console R</span></a></li>
+          <li><a href="#console" class="nav-link nav-link-console" onclick="showConsoleTab(); return false;"><span class="sr-only" data-i18n="navConsole">Console R</span><span class="console-label" aria-hidden="true"><span>Console</span><img src="assets/img/Rlogo.svg" alt="" width="724" height="561"></span></a></li>
           <li>
             <button class="lang-toggle-btn" id="langToggleBtn" onclick="toggleLanguage()" aria-label="Alternar Idioma (PT/EN)" title="Switch Language / Alternar Idioma">
               <span class="slide-switch lang-switch" aria-hidden="true"><span>BR</span><span>ENG</span></span>
@@ -114,7 +114,7 @@
         <span data-i18n="drawerContato">Contato & Redes</span> <span>→</span>
       </a>
       <a href="#console" class="drawer-item-btn highlight-console" onclick="showConsoleTab(); closeDrawer(); return false;">
-        <span data-i18n="drawerConsole">📊 Console R</span> <span>→</span>
+        <span><span class="sr-only" data-i18n="drawerConsole">Console R</span><span class="console-label" aria-hidden="true"><span>Console</span><img src="assets/img/Rlogo.svg" alt="" width="724" height="561"></span></span> <span>→</span>
       </a>
       <button class="drawer-item-btn" onclick="toggleLanguage()" style="margin-top: 0.5rem; border: 1px dashed var(--border-blue);">
         <span id="drawerLangLabel">Switch to English</span> <span class="slide-switch lang-switch" aria-hidden="true"><span>BR</span><span>ENG</span></span>
@@ -697,6 +697,7 @@
 
       <div class="footer-bottom">
         <span data-i18n="footerCopy">© 2026 ECONDATA Analytics • PUC-Rio</span>
+        <span class="logo-credit"><span data-i18n="footerRLogo">Logo do R</span> © <a href="https://www.r-project.org/logo/" target="_blank" rel="noopener noreferrer">The R Foundation</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></span>
         <span data-i18n="footerHost">Hospedado no GitHub Pages</span>
       </div>
     </div>
@@ -837,7 +838,7 @@
   </section>
 
   <!-- Scripts do Site e Console R WebAssembly -->
-  <script src="assets/js/i18n.js?v=3.0"></script>
+  <script src="assets/js/i18n.js?v=3.1"></script>
   <script src="assets/js/main.js?v=2.1" defer></script>
   <script src="assets/js/termo-words.js" defer></script>
   <script src="assets/js/termo-game.js" defer></script>

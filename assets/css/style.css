@@ -445,10 +445,41 @@ p {
   box-shadow: inset 0 0 0 1px var(--accent-cyan);
 }
 
-.nav-link-console svg {
-  width: 0.95rem;
-  height: 0.95rem;
-  flex: none;
+/* "Console" + logo da linguagem R (em inglês a logo vem antes: "R Console") */
+.console-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+html[lang="en"] .console-label {
+  flex-direction: row-reverse;
+}
+
+.console-label img {
+  width: auto;
+  height: 1.15rem;
+}
+
+/* No escuro o azul do R se perde no fundo; a base branca mantém a logo nas cores oficiais */
+html:not([data-theme="light"]) .console-label img {
+  height: 1.3rem;
+  padding: 0.14rem 0.26rem;
+  border-radius: 4px;
+  background: #FFFFFF;
+}
+
+.drawer-item-btn > span:has(> .console-label) {
+  display: inline-flex;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .nav-link-console:hover,
@@ -1228,6 +1259,13 @@ p {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--text-muted);
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.logo-credit a {
+  color: inherit;
+  text-underline-offset: 2px;
 }
 
 /* Abaixo disso os links não cabem no cabeçalho; o menu lateral tem todos eles */

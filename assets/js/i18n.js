@@ -20,7 +20,7 @@ const TRANSLATIONS = {
     drawerAreas: "Vertentes Analíticas",
     drawerVisitas: "Visitas & Parceiros",
     drawerContato: "Contato & Redes",
-    drawerConsole: "📊 Console R",
+    drawerConsole: "Console R",
     drawerGithub: "Repositório GitHub",
     drawerLinkedin: "LinkedIn Institucional",
     drawerThemeLight: "Mudar para Tema Claro",
@@ -203,6 +203,7 @@ const TRANSLATIONS = {
     footerContactTitle: "Contato & Redes Sociais",
     footerDeptLink: "Depto. de Economia PUC-Rio",
     footerCopy: "© 2026 ECONDATA Analytics • PUC-Rio",
+    footerRLogo: "Logo do R",
     footerHost: "Hospedado no GitHub Pages",
 
     // Console R
@@ -251,7 +252,7 @@ const TRANSLATIONS = {
     drawerAreas: "Analytical Areas",
     drawerVisitas: "Visits & Partners",
     drawerContato: "Contact & Social",
-    drawerConsole: "📊 R Console",
+    drawerConsole: "R Console",
     drawerGithub: "GitHub Repository",
     drawerLinkedin: "Institutional LinkedIn",
     drawerThemeLight: "Switch to Light Theme",
@@ -434,6 +435,7 @@ const TRANSLATIONS = {
     footerContactTitle: "Contact & Social Media",
     footerDeptLink: "PUC-Rio Economics Dept.",
     footerCopy: "© 2026 ECONDATA Analytics • PUC-Rio",
+    footerRLogo: "R logo",
     footerHost: "Hosted on GitHub Pages",
 
     // Console R
