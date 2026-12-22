@@ -655,6 +655,53 @@ p {
   border-bottom: 1px solid var(--border-subtle);
 }
 
+/* Esfera de linhas dos slides do Econdata, cortada no canto de algumas seções e do rodapé.
+   É só decoração: fica atrás do conteúdo e a cor acompanha o tema. */
+.com-esfera {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.com-esfera::before {
+  --esfera: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 800 802'%3E%3Cpath fill='none' stroke='%23000' stroke-width='4.2' stroke-linecap='round' d='M399 2.2L541.2 21.2M399 2.2L327.8 21.8M327.8 21.8L541.2 21.2M327.8 21.8L157.2 70.8M327.8 21.8L140 134.8M327.8 21.8L294 186.2M327.8 21.8L527 119.5M541.2 21.2L527 119.5M541.2 21.2L716 160.5M157.2 70.8L140 134.8M157.2 70.8L11 260.5M140 134.8L11 260.5M140 134.8L294 186.2M140 134.8L90.5 332.8M294 186.2L527 119.5M294 186.2L90.5 332.8M294 186.2L473.2 303.5M294 186.2L294 432.5M527 119.5L473.2 303.5M527 119.5L716 160.5M527 119.5L672 323.2M716 160.5L672 323.2M716 160.5L796 369.2M473.2 303.5L672 323.2M473.2 303.5L294 432.5M473.2 303.5L531.8 516.2M672 323.2L796 369.2M672 323.2L716 556M672 323.2L531.8 516.2M796 369.2L716 556M796 369.2L784 539.2M11 260.5L90.5 332.8M11 260.5L15.8 512.8M11 260.5L2.8 431M2.8 431L15.8 512.8M90.5 332.8L15.8 512.8M90.5 332.8L294 432.5M90.5 332.8L143 556M294 432.5L531.8 516.2M294 432.5L143 556M294 432.5L337.2 664.8M15.8 512.8L143 556M15.8 512.8L83.8 642.5M15.8 512.8L164 713.2M83.8 642.5L164 713.2M143 556L164 713.2M143 556L337.2 664.8M531.8 516.2L716 556M531.8 516.2L337.2 664.8M531.8 516.2L544.2 695M716 556L784 539.2M716 556L544.2 695M716 556L639.8 729.2M784 539.2L639.8 729.2M337.2 664.8L164 713.2M337.2 664.8L544.2 695M337.2 664.8L402.2 798.8M544.2 695L402.2 798.8M544.2 695L639.8 729.2M639.8 729.2L402.2 798.8M164 713.2L256.5 775.8M164 713.2L402.2 798.8M256.5 775.8L402.2 798.8'/%3E%3C/svg%3E");
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -15.5rem;
+  right: -3rem;
+  width: 27rem;
+  aspect-ratio: 1;
+  background: rgba(255, 255, 255, 0.13);
+  -webkit-mask: var(--esfera) center / contain no-repeat;
+  mask: var(--esfera) center / contain no-repeat;
+  pointer-events: none;
+}
+
+.footer.com-esfera::before {
+  top: auto;
+  right: -7rem;
+  bottom: -12rem;
+  width: 32rem;
+}
+
+[data-theme="light"] .com-esfera::before {
+  background: rgba(0, 63, 171, 0.13);
+}
+
+@media (max-width: 860px) {
+  .com-esfera::before {
+    top: -11rem;
+    right: -5rem;
+    width: 17rem;
+  }
+  .footer.com-esfera::before {
+    right: -6rem;
+    bottom: -7rem;
+    width: 20rem;
+  }
+}
+
 .section-head {
   margin-bottom: 2.5rem;
 }
