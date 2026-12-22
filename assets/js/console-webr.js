@@ -33,7 +33,7 @@
             <head>
               <title>Gráfico R — EconData Analytics</title>
               <style>
-                body { margin: 0; background: #152958; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+                body { margin: 0; background: #0F2049; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
                 img { max-width: 95vw; max-height: 95vh; border-radius: 6px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); background: #ffffff; }
               </style>
             </head>
