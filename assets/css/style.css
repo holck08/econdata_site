@@ -65,7 +65,9 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 16px;
+  /* Em telas maiores que ~1265 px tudo cresce junto, mantendo as proporções do topo.
+     O limite por altura (vh) mantém o topo inteiro na primeira tela. */
+  font-size: clamp(16px, min(1.265vw, 2.6vh), 21px);
   background-color: var(--bg-deep);
 }
 
@@ -86,7 +88,7 @@ body {
 
 .container {
   width: 100%;
-  max-width: 1360px;
+  max-width: 79rem;
   margin: 0 auto;
   padding: 0 2.5rem;
 }
@@ -458,7 +460,7 @@ p {
 }
 
 .hero-title {
-  font-size: clamp(2.2rem, 3vw, 2.6rem);
+  font-size: clamp(2.2rem, 3vw, 2.37rem);
   line-height: 1.1;
   margin: 1rem 0;
   font-weight: 800;
@@ -597,7 +599,7 @@ p {
 
 .leadership-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
   gap: 1.5rem;
 }
 
@@ -694,7 +696,7 @@ p {
 
 .training-modules-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(21.25rem, 1fr));
   gap: 1.75rem;
   margin-bottom: 3rem;
 }
@@ -860,7 +862,7 @@ p {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(21.25rem, 1fr));
   gap: 1.75rem;
 }
 
@@ -946,7 +948,7 @@ p {
 
 .visits-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(16.25rem, 1fr));
   gap: 1.25rem;
 }
 
@@ -985,7 +987,7 @@ p {
 
 .partners-wall {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(11.8rem, 1fr));
   gap: 1px;
   background: var(--border-subtle);
   border: 1px solid var(--border-subtle);
@@ -2900,7 +2902,7 @@ body.tab-console-active .console-section {
 
 .quiz-levels-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
   gap: 0.75rem;
   margin-bottom: 1rem;
 }
