@@ -405,11 +405,14 @@ plot_series_comparison <- function(series1, series2, name1 = "Série 1", name2 =
       }
     }
 
-    // Aviso exibido quando um arquivo de dados não pôde ser baixado
-    function downloadNotice(url, reason) {
+    // Aviso exibido quando um arquivo de dados não pôde ser baixado (status ausente: não houve resposta válida)
+    function downloadNotice(url, status) {
+      const reason = status ? `HTTP ${status}` : 'sem resposta válida do servidor';
       let notice = `[EconData]: Não foi possível baixar ${url} (${reason}).`;
       if (url.includes('api.bcb.gov.br')) {
-        notice += '\nO Banco Central limita cada consulta a 10 anos: confira dataInicial e dataFinal na URL.';
+        notice += status === 406
+          ? '\nO Banco Central aceita no máximo 10 anos por consulta em séries diárias: ajuste dataInicial e dataFinal na URL.'
+          : '\nO serviço do Banco Central pode estar lento: tente de novo ou peça um período menor.';
       }
       return notice + '\n';
     }
@@ -519,11 +522,11 @@ plot_series_comparison <- function(series1, series2, name1 = "Série 1", name2 =
               // Substitui a URL (entre aspas) no código R pelo caminho virtual local
               code = code.replaceAll(`"${url}"`, `"${virtualPath}"`).replaceAll(`'${url}'`, `'${virtualPath}'`);
             } else {
-              notices.push(downloadNotice(url, `HTTP ${fetchRes.status}`));
+              notices.push(downloadNotice(url, fetchRes.status));
             }
           } catch (fetchErr) {
             console.warn('Pré-carregamento falhou, mantendo URL original:', fetchErr);
-            notices.push(downloadNotice(url, 'sem resposta do servidor'));
+            notices.push(downloadNotice(url));
           }
         }
         terminalOutput.textContent = 'Executando script R...\n';
