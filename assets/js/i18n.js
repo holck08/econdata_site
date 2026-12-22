@@ -27,8 +27,11 @@ const TRANSLATIONS = {
     drawerThemeDark: "🌙 Mudar para Tema Escuro",
 
     // Hero Section
-    heroTagline: "Núcleo de Ciência de Dados dos alunos de Economia da PUC-Rio",
-    heroLead: "Usamos dados e programação para entender a economia: analisar os indicadores, conectá-los à política macroeconômica, contextualizar o momento global e projetar cenários futuros.",
+    heroDept: "DEPARTAMENTO DE ECONOMIA • PUC-RIO",
+    heroTitlePrefix: "CIÊNCIA DE DADOS APLICADA À ",
+    heroTitleSpan: "ECONOMIA",
+    heroTitleDot: ".",
+    heroLead: "Núcleo discente de inteligência analítica da PUC-Rio. Desenvolvemos capacitação prática em IA, bancos de dados e programação estatística, conectando alunos de graduação às principais instituições do mercado de capitais e consultorias.",
     heroBtnPrimary: "Ver Capacitação",
     heroBtnGhost: "Gestão 26.2",
     hecBadge: "GESTÃO VIGENTE • 2026.2",
@@ -255,8 +258,11 @@ const TRANSLATIONS = {
     drawerThemeDark: "🌙 Switch to Dark Theme",
 
     // Hero Section
-    heroTagline: "The data science group of Economics students at PUC-Rio",
-    heroLead: "We use data and programming to understand the economy: analyzing indicators, connecting them to macroeconomic policy, putting them in global context, and projecting future scenarios.",
+    heroDept: "DEPARTMENT OF ECONOMICS • PUC-RIO",
+    heroTitlePrefix: "DATA SCIENCE APPLIED TO ",
+    heroTitleSpan: "ECONOMICS",
+    heroTitleDot: ".",
+    heroLead: "Student analytical intelligence hub at PUC-Rio. We develop hands-on training in AI, relational databases, and statistical programming, connecting undergraduate students to top financial institutions and management consulting firms.",
     heroBtnPrimary: "Explore Training",
     heroBtnGhost: "Leadership 26.2",
     hecBadge: "CURRENT LEADERSHIP • 2026.2",
