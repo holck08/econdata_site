@@ -25,6 +25,8 @@
   --nav-console-bg-hover: rgba(56, 189, 248, 0.26);
   --switch-active-text: #091736;
   --r-logo-ring: #B9C9E4;
+  --contact-card-bg: #0F2449;
+  --contact-card-bg-hover: #153562;
   --r-logo-letter: #38BDF8;
   --switch-border: rgba(255, 255, 255, 0.16);
   --drawer-bg: rgba(9, 23, 54, 0.98);
@@ -64,6 +66,8 @@
   --nav-console-bg-hover: rgba(0, 63, 171, 0.17);
   --switch-active-text: #FFFFFF;
   --r-logo-ring: #7F9FD5;
+  --contact-card-bg: #F1F5FC;
+  --contact-card-bg-hover: #E0E9F8;
   --r-logo-letter: #003FAB;
   --switch-border: #CBD5E1;
   --drawer-bg: #FFFFFF;
@@ -761,15 +765,23 @@ html[lang="en"] .console-label {
   pointer-events: none;
 }
 
+/* No rodapé ela fica no canto de cima, longe dos textos; os cartões de contato a cobrem */
 .footer.com-esfera::before {
-  top: auto;
-  right: -7rem;
-  bottom: -12rem;
-  width: 32rem;
+  top: -14.5rem;
+  right: -4rem;
+  width: 24rem;
 }
 
 [data-theme="light"] .com-esfera::before {
   background: rgba(0, 63, 171, 0.13);
+}
+
+@media (max-width: 1240px) {
+  .footer.com-esfera::before {
+    top: -13rem;
+    right: -6rem;
+    width: 20rem;
+  }
 }
 
 @media (max-width: 860px) {
@@ -779,9 +791,9 @@ html[lang="en"] .console-label {
     width: 17rem;
   }
   .footer.com-esfera::before {
-    right: -6rem;
-    bottom: -7rem;
-    width: 20rem;
+    top: -13.2rem;
+    right: -6.5rem;
+    width: 17rem;
   }
 }
 
@@ -1210,45 +1222,78 @@ html[lang="en"] .console-label {
 }
 
 .footer {
-  padding: 4rem 0 3rem;
+  padding: 3rem 0 1.75rem;
   background: #091736;
   border-top: 1px solid var(--border-subtle);
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-columns: 1fr 2fr;
   gap: 3rem;
+  align-items: center;
   border-bottom: 1px solid var(--border-subtle);
-  padding-bottom: 2.5rem;
-  margin-bottom: 2rem;
-}
-
-.footer-col h5 {
-  font-size: 0.75rem;
-  font-family: var(--font-mono);
-  color: var(--text-muted);
-  letter-spacing: 0.08em;
+  padding-bottom: 2.25rem;
   margin-bottom: 1.25rem;
 }
 
-.footer-links {
+.footer-contact-title {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  margin-bottom: 1.1rem;
+}
+
+.contact-cards {
   list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+}
+
+.contact-card {
   display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.footer-links a {
-  color: var(--text-secondary);
+  align-items: center;
+  gap: 0.8rem;
+  height: 100%;
+  min-height: 4.5rem;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-blue);
+  background: var(--contact-card-bg);
+  color: var(--text-heading);
   text-decoration: none;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  transition: color var(--duration-fast) var(--ease-out);
+  font-size: 0.92rem;
+  line-height: 1.35;
+  transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
 }
 
-.footer-links a:hover {
+.contact-card svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex: none;
   color: var(--accent-cyan);
+}
+
+.contact-card strong {
+  font-weight: 700;
+}
+
+.footer .contact-detail {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.contact-card:hover,
+.contact-card:focus-visible {
+  border-color: var(--accent-cyan);
+  background: var(--contact-card-bg-hover);
+  box-shadow: 0 0 14px var(--nav-console-bg-hover);
+}
+
+.contact-card:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
 }
 
 .footer-bottom {
@@ -1316,6 +1361,12 @@ html[lang="en"] .console-label {
   .hero-actions .btn {
     font-size: 0.85rem;
     padding: 0.7rem 1.05rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .contact-cards {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -2199,18 +2250,6 @@ button:focus-visible > .slide-switch {
 [data-theme="light"] .footer-brand-title,
 [data-theme="light"] .footer span {
   color: #091736;
-}
-
-[data-theme="light"] .footer-col h5 {
-  color: #091736;
-}
-
-[data-theme="light"] .footer-links a {
-  color: #334155;
-}
-
-[data-theme="light"] .footer-links a:hover {
-  color: #003FAB;
 }
 
 [data-theme="light"] .footer-bottom,

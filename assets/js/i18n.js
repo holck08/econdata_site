@@ -198,7 +198,6 @@ const TRANSLATIONS = {
     // Rodapé
     footerDept: "Núcleo de Ciência de Dados dos Alunos de Economia da Pontifícia Universidade Católica do Rio de Janeiro.",
     footerAddress: "Rua Marquês de São Vicente, 225 — Gávea, Rio de Janeiro - RJ, 22451-900",
-    footerNavTitle: "Navegação",
     footerContactTitle: "Contato & Redes Sociais",
     footerDeptLink: "Depto. de Economia PUC-Rio",
     footerCopy: "© 2026 ECONDATA Analytics • PUC-Rio",
@@ -429,7 +428,6 @@ const TRANSLATIONS = {
     // Rodapé / Footer
     footerDept: "Data Science Hub of Economics Students at the Pontifical Catholic University of Rio de Janeiro (PUC-Rio).",
     footerAddress: "Rua Marquês de São Vicente, 225 — Gávea, Rio de Janeiro - RJ, 22451-900, Brazil",
-    footerNavTitle: "Navigation",
     footerContactTitle: "Contact & Social Media",
     footerDeptLink: "PUC-Rio Economics Dept.",
     footerCopy: "© 2026 ECONDATA Analytics • PUC-Rio",
