@@ -4,7 +4,7 @@
 const TRANSLATIONS = {
   pt: {
     // Metadados & Navegação
-    siteTitle: "ECONDATA Analytics — Núcleo de Ciência de Dados PUC-Rio",
+    siteTitle: "Econdata Analytics",
     brandSubtitle: "CIÊNCIA DE DADOS • PUC-RIO",
     navDiretoria: "Diretoria",
     navCapacitacao: "Capacitação",
@@ -235,7 +235,7 @@ const TRANSLATIONS = {
 
   en: {
     // Metadata & Navigation
-    siteTitle: "ECONDATA Analytics — Data Science Hub at PUC-Rio",
+    siteTitle: "Econdata Analytics",
     brandSubtitle: "DATA SCIENCE • PUC-RIO",
     navDiretoria: "Board",
     navCapacitacao: "Training",
