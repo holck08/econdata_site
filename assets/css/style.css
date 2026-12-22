@@ -24,6 +24,8 @@
   --nav-console-bg: rgba(56, 189, 248, 0.12);
   --nav-console-bg-hover: rgba(56, 189, 248, 0.26);
   --switch-active-text: #091736;
+  --r-logo-ring: #B9C9E4;
+  --r-logo-letter: #38BDF8;
   --switch-border: rgba(255, 255, 255, 0.16);
   --drawer-bg: rgba(9, 23, 54, 0.98);
   --console-bg: #0A1839;
@@ -61,6 +63,8 @@
   --nav-console-bg: rgba(0, 63, 171, 0.07);
   --nav-console-bg-hover: rgba(0, 63, 171, 0.17);
   --switch-active-text: #FFFFFF;
+  --r-logo-ring: #7F9FD5;
+  --r-logo-letter: #003FAB;
   --switch-border: #CBD5E1;
   --drawer-bg: #FFFFFF;
   --console-bg: #FFFFFF;
@@ -456,17 +460,10 @@ html[lang="en"] .console-label {
   flex-direction: row-reverse;
 }
 
-.console-label img {
-  width: auto;
-  height: 1.15rem;
-}
-
-/* No escuro o azul do R se perde no fundo; a base branca mantém a logo nas cores oficiais */
-html:not([data-theme="light"]) .console-label img {
-  height: 1.3rem;
-  padding: 0.14rem 0.26rem;
-  border-radius: 4px;
-  background: #FFFFFF;
+.console-label svg {
+  width: 1.6rem;
+  height: 1.24rem;
+  flex: none;
 }
 
 .drawer-item-btn > span:has(> .console-label) {
