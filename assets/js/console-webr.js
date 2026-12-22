@@ -33,7 +33,7 @@
             <head>
               <title>Gráfico R — EconData Analytics</title>
               <style>
-                body { margin: 0; background: #07101C; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+                body { margin: 0; background: #152958; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
                 img { max-width: 95vw; max-height: 95vh; border-radius: 6px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); background: #ffffff; }
               </style>
             </head>
@@ -84,7 +84,7 @@
           label.style.color = '#10B981';
         } else {
           label.textContent = 'IA EconData (Ativa)';
-          label.style.color = '#38BDF8';
+          label.style.color = 'var(--accent-cyan)';
         }
       }
     }
@@ -308,7 +308,7 @@ DIRETRIZES DE INTELIGÊNCIA ECONÔMICA & DADOS REAIS:
       try {
         statusDot.className = 'console-status-indicator running';
         statusText.textContent = 'Carregando WebR...';
-        statusBadge.style.color = '#38BDF8';
+        statusBadge.style.color = 'var(--accent-cyan)';
         statusBadge.style.borderColor = 'rgba(56, 189, 248, 0.4)';
         statusBadge.style.background = 'rgba(56, 189, 248, 0.1)';
 
@@ -366,7 +366,7 @@ plot_series_comparison <- function(series1, series2, name1 = "Série 1", name2 =
     geom_point(aes(y = S1, color = name1), size = 2) +
     geom_line(aes(y = S2, color = name2), linewidth = 1.2, linetype = "dashed") +
     geom_point(aes(y = S2, color = name2), size = 2) +
-    scale_color_manual(values = setNames(c("#0284C7", "#EF4444"), c(name1, name2))) +
+    scale_color_manual(values = setNames(c("#003FAB", "#EF4444"), c(name1, name2))) +
     labs(title = title, x = "Período (Meses)", y = "Valor (%)", color = "Indicador") +
     theme_minimal(base_size = 12) +
     theme(legend.position = "bottom")
