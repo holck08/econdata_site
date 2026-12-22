@@ -101,6 +101,58 @@ window.showMainFlow = function() {
   document.body.classList.remove('tab-console-active');
 };
 
+// Mantém a seção escolhida alinhada ao cabeçalho enquanto a página ainda muda de altura.
+// As fontes chegam depois do texto e alteram quebras de linha, o que deslocava a parada.
+(function keepSectionAligned() {
+  const main = document.querySelector('main') || document.body;
+  let target = null;
+  let timer = 0;
+  let pageReady = false;
+
+  const release = () => { target = null; };
+  const releaseSoon = () => {
+    clearTimeout(timer);
+    if (pageReady) timer = setTimeout(release, 1500);
+  };
+  const follow = (hash) => {
+    target = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    releaseSoon();
+  };
+  const distance = () => Math.abs(
+    target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginTop)
+  );
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (link && !e.defaultPrevented) follow(link.hash);
+  });
+  // Qualquer rolagem feita pela pessoa encerra o ajuste
+  ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach((type) => {
+    window.addEventListener(type, release, { passive: true });
+  });
+
+  // Endereço aberto com #secao. Ao recarregar, o navegador volta para onde a pessoa estava:
+  // só ajusta se ela estava nessa seção.
+  if (location.hash !== '#console') follow(location.hash);
+  const [entry] = performance.getEntriesByType('navigation');
+  const restoring = Boolean(entry) && entry.type !== 'navigate';
+
+  new ResizeObserver(() => {
+    if (!target || (!pageReady && restoring && distance() > 150)) return;
+    target.scrollIntoView();
+    releaseSoon();
+  }).observe(main);
+
+  const loaded = new Promise((resolve) => {
+    if (document.readyState === 'complete') resolve();
+    else window.addEventListener('load', resolve, { once: true });
+  });
+  Promise.all([loaded, document.fonts ? document.fonts.ready : null]).then(() => {
+    pageReady = true;
+    releaseSoon();
+  });
+})();
+
 // Controle do Menu Drawer (Idêntico ao site do Gama)
 window.openDrawer = function() {
   const drawer = document.getElementById('sideDrawer');

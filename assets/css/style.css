@@ -19,6 +19,7 @@
   --btn-bg-hover: #0369A1;
   --accent-emerald: #10B981;
 
+  --header-h: 4.375rem;
   --header-bg: rgba(9, 23, 54, 0.92);
   --nav-hover-bg: rgba(148, 197, 255, 0.12);
   --nav-console-bg: rgba(56, 189, 248, 0.12);
@@ -152,7 +153,7 @@ p {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-subtle);
-  height: 4.375rem;
+  height: var(--header-h);
 }
 
 .nav-container {
@@ -537,7 +538,7 @@ html[lang="en"] .console-label {
   .first-screen .hero {
     display: flex;
     align-items: center;
-    min-height: calc(100vh - 4.375rem);
+    min-height: calc(100vh - var(--header-h));
   }
 }
 
@@ -545,7 +546,7 @@ html[lang="en"] .console-label {
   .first-screen {
     display: flex;
     flex-direction: column;
-    min-height: min(100vh - 4.375rem, 52rem);
+    min-height: min(100vh - var(--header-h), 52rem);
   }
   .first-screen .hero {
     flex: 1;
@@ -737,8 +738,16 @@ html[lang="en"] .console-label {
   line-height: 1.35;
 }
 
+/* Ao navegar por um link, a página para com o conteúdo da seção (a etiqueta) logo abaixo
+   do cabeçalho: altura do cabeçalho + respiro, descontando o espaço interno da seção. */
+.section,
+.footer {
+  --section-pad: 5rem;
+  scroll-margin-top: calc(var(--header-h) + 0.65rem - var(--section-pad));
+}
+
 .section {
-  padding: 5rem 0;
+  padding: var(--section-pad) 0;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -1222,7 +1231,8 @@ html[lang="en"] .console-label {
 }
 
 .footer {
-  padding: 3rem 0 1.75rem;
+  --section-pad: 3rem;
+  padding: var(--section-pad) 0 1.75rem;
   background: #091736;
   border-top: 1px solid var(--border-subtle);
 }
@@ -1274,6 +1284,13 @@ html[lang="en"] .console-label {
   color: var(--accent-cyan);
 }
 
+.contact-card .dept-logo {
+  display: block;
+  width: 9.4rem;
+  height: auto;
+  margin-bottom: 0.3rem;
+}
+
 .contact-card strong {
   font-weight: 700;
 }
@@ -1305,6 +1322,13 @@ html[lang="en"] .console-label {
   color: var(--text-muted);
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
+}
+
+.logo-credit {
+  margin-top: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
 }
 
 .logo-credit a {

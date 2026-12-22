@@ -201,7 +201,7 @@ const TRANSLATIONS = {
     footerContactTitle: "Contato & Redes Sociais",
     footerDeptLink: "Depto. de Economia PUC-Rio",
     footerCopy: "© 2026 ECONDATA Analytics • PUC-Rio",
-    footerRLogo: "Logo do R (cores adaptadas)",
+    consoleRLogo: "Logo do R (cores adaptadas)",
     footerHost: "Hospedado no GitHub Pages",
 
     // Console R
@@ -431,7 +431,7 @@ const TRANSLATIONS = {
     footerContactTitle: "Contact & Social Media",
     footerDeptLink: "PUC-Rio Economics Dept.",
     footerCopy: "© 2026 ECONDATA Analytics • PUC-Rio",
-    footerRLogo: "R logo (colors adapted)",
+    consoleRLogo: "R logo (colors adapted)",
     footerHost: "Hosted on GitHub Pages",
 
     // Console R
